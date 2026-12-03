@@ -27,7 +27,7 @@ export const HomeWork: React.FC = () => {
           <div className="s-work-copy">
             <Mask>
               <h2 id="work-title" className="s-h4">
-                Selected work
+                Recent projects
               </h2>
             </Mask>
             <Mask kind="text">

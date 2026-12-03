@@ -75,7 +75,7 @@ export const AboutCommitments: React.FC = () => {
   }, []);
 
   return (
-    <section className="s-band s-band--ink s-section s-cmt" aria-labelledby="cmt-title" data-m-section data-dark>
+    <section className="s-band s-band--ink s-section s-cmt s-glow-tr" aria-labelledby="cmt-title" data-m-section data-dark>
       <hr className="s-rule" />
       <Subtitle as="h2" className="s-cmt-sub">
         <span id="cmt-title">What you can count on</span>

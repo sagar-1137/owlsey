@@ -4,7 +4,16 @@ import type { LucideIcon } from "lucide-react";
 import { PROJECT_CASES } from "@/data/projectCases";
 import { Arrow, Mask, Subtitle } from "../ui";
 
-export type RangeItem = { id: string; title: string; body: string; tag: string; proof: string[]; Icon: LucideIcon };
+export type RangeItem = {
+  id: string;
+  title: string;
+  body: string;
+  tag: string;
+  proof: string[];
+  Icon: LucideIcon;
+  /** The service's own page, when it has one. */
+  href?: string;
+};
 
 /** Proof links to real cases; NDA cases are listed under their generic titles. */
 const Proof: React.FC<{ slugs: string[] }> = ({ slugs }) => {
@@ -36,7 +45,7 @@ export const ServiceRange: React.FC<{ label: string; heading: string; items: Ran
       </h2>
     </Mask>
     <div className="s-rows-list">
-      {items.map(({ id, title, body, tag, proof, Icon }) => (
+      {items.map(({ id, title, body, tag, proof, Icon, href }) => (
         <article key={id} id={id} className="s-row s-svc-row">
           <div className="s-row-head">
             <Icon className="s-svc-row-icon" aria-hidden="true" />
@@ -51,9 +60,15 @@ export const ServiceRange: React.FC<{ label: string; heading: string; items: Ran
             <div className="s-row-body">
               <p>{body}</p>
               <Proof slugs={proof} />
-              <Link href="/contact" className="s-textlink">
-                Discuss a project<span className="sr-only">: {title}</span> <Arrow />
-              </Link>
+              {href ? (
+                <Link href={href} className="s-textlink">
+                  More on {title.toLowerCase()} <Arrow />
+                </Link>
+              ) : (
+                <Link href="/contact" className="s-textlink">
+                  Discuss a project<span className="sr-only">: {title}</span> <Arrow />
+                </Link>
+              )}
             </div>
           </Mask>
         </article>

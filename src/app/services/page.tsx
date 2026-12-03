@@ -1,44 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ServicesContent from "@/components/page/ServicesContent";
 
-export const metadata: Metadata = {
-  title: "Custom Software Development Services",
+export const metadata: Metadata = pageMeta({
+  title: "Software Development Services: Web, SaaS & Mobile | Owlsey",
   description:
-    "Custom platforms, internal tools, integrations, and delivery architecture shaped around your requirements and practical engineering judgement.",
-  alternates: { canonical: "https://owlsey.com/services" },
-  keywords: [
-    "custom software solutions",
-    "custom platforms",
-    "internal tools development",
-    "software integrations",
-    "workflow automation",
-    "product engineering services",
-  ],
-  openGraph: {
-    title: "Services | Owlsey",
-    description:
-      "Custom platforms, internal tools, integrations, and delivery architecture shaped around your requirements.",
-    url: "https://owlsey.com/services",
-    siteName: "Owlsey",
-    images: [
-      {
-        url: "https://owlsey.com/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Owlsey Services",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Our Services | Owlsey",
-    description:
-      "Discover Owlsey's comprehensive software development services including web development, mobile apps, cloud solutions, and digital transformation.",
-    images: ["https://owlsey.com/twitter-image"],
-  },
-};
+    "Custom software, web applications, SaaS platforms, mobile apps, internal tools and integrations — scoped in writing with a fixed estimate before we build.",
+  path: "/services",
+  keywords: ["software development services", "custom software development services", "web application development", "SaaS development", "mobile app development", "internal tools development", "software integrations"],
+});
 
 const SERVICE_OFFERINGS = [
   {
@@ -57,14 +27,19 @@ const SERVICE_OFFERINGS = [
       "Native-feeling iOS and Android apps delivered with Flutter from a single codebase.",
   },
   {
+    name: "SaaS product development",
+    description:
+      "Subscription products with accounts, roles, billing and multi-tenancy — built by a team that runs its own SaaS.",
+  },
+  {
     name: "Internal tools development",
     description:
       "Operations software, admin systems, and workflow automation that replace scattered manual work.",
   },
   {
-    name: "Software integrations",
+    name: "Software integrations & automation",
     description:
-      "Delivery architecture that connects the tools a business already runs on.",
+      "APIs and automations that connect the tools a business already runs on and remove manual steps.",
   },
 ];
 
@@ -77,7 +52,7 @@ const serviceSchema = {
       name: "Owlsey — Custom Software Engineering",
       url: "https://owlsey.com/services",
       description:
-        "Custom platforms, internal tools, integrations, and delivery architecture shaped around your requirements and practical engineering judgement.",
+        "Custom software development studio in Surat, India: web applications, SaaS platforms, mobile apps, internal tools and integrations, scoped in writing with a fixed estimate.",
       provider: { "@id": "https://owlsey.com/#organization" },
       areaServed: { "@type": "Place", name: "Worldwide" },
       serviceType: SERVICE_OFFERINGS.map((s) => s.name),

@@ -6,6 +6,7 @@ import { LightHero } from "@/components/site/sections/PageHero";
 import { CardGrid } from "@/components/site/sections/CardGrid";
 import { RowsSection } from "@/components/site/sections/Rows";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
+import { INDUSTRY_FOR_SECTOR } from "@/data/industryPages";
 
 /** Only sectors with a real case behind them are listed. */
 const shipped = SECTORS.flatMap((sector) => {
@@ -15,20 +16,21 @@ const shipped = SECTORS.flatMap((sector) => {
 
 export default function SectorsContent() {
   return (
-    <SitePage id="site-sectors" header="light">
+    <SitePage id="site-sectors" accent="green" header="light">
       <LightHero
-        title="Sectors we've shipped in"
+        title="Industries we build software for"
         intro={
           <p>
-            Every sector here has real work behind it — client systems and products of our own. The requirement decides
-            the software, so the same team builds for retail, fitness, HR, security, fintech, marketing and gaming.
+            Every industry here has real work behind it — client systems and products of our own. The requirement
+            decides the software, so the same team builds for e-commerce, fitness, HR, security, fintech, marketing and
+            gaming.
           </p>
         }
       >
         <CardGrid
           level={2}
           className="s-cards--three"
-          items={shipped.map(({ name, Icon, about, proof }) => ({ title: name, href: `/projects/${proof.slug}`, Icon, note: about }))}
+          items={shipped.map(({ name, Icon, about, proof }) => ({ title: name, href: INDUSTRY_FOR_SECTOR[name] ? `/sectors/${INDUSTRY_FOR_SECTOR[name]}` : `/projects/${proof.slug}`, Icon, note: about }))}
         />
       </LightHero>
 
@@ -45,6 +47,13 @@ export default function SectorsContent() {
                 <span>See it in:</span>
                 <a href={`/projects/${proof.slug}`}>{proof.title}</a>
               </p>
+              {INDUSTRY_FOR_SECTOR[name] ? (
+                <p>
+                  <a className="s-textlink" href={`/sectors/${INDUSTRY_FOR_SECTOR[name]}`}>
+                    Software for {name.toLowerCase()}
+                  </a>
+                </p>
+              ) : null}
             </>
           ),
         }))}

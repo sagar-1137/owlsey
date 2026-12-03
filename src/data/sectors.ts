@@ -9,7 +9,7 @@ export const SECTORS: Sector[] = [
     Icon: ShoppingBag,
     about: "The storefront and the back office behind it, working as one system.",
     builds: ["Catalogues & variants", "Inventory control", "Admin workflows", "Browser tools for ops"],
-    evidence: "lakshita-commerce-os",
+    evidence: "jewellery-commerce-os",
   },
   {
     name: "Fitness & wellness",

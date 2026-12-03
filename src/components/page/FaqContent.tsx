@@ -38,12 +38,12 @@ export default function FaqContent() {
     <SitePage id="site-faq" header="light">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <LightHero
-        title="Frequently asked questions"
+        title="Custom software development FAQ"
         intro={
           <>
             <p>
-              Straight answers on cost, process, ownership and support. If your question isn&apos;t here, ask us — we reply
-              within three business days.
+              Straight answers on what custom software costs, how long it takes, who owns the code, and what happens after
+              launch. If your question isn&apos;t here, ask us — we reply within three business days.
             </p>
             <div className="s-statement-actions">
               {GROUPS.map((group) => (

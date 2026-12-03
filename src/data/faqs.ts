@@ -8,6 +8,18 @@ export const HOME_FAQS: Array<{ q: string; a: string }> = [
     a: "It depends on scope, integrations, and timeline. We start with a free discovery, then give you a written scope and a fixed estimate before any build work begins — no open-ended billing.",
   },
   {
+    q: "Why choose custom software over off-the-shelf tools?",
+    a: "Off-the-shelf tools are quick to start but make your team work their way, and the gaps get filled with spreadsheets. Custom software follows your process, connects to the tools you already use, and belongs to you — so it can grow as the business does.",
+  },
+  {
+    q: "How long does it take to build custom software?",
+    a: "It depends on scope. The timeline is agreed in the written scope before work starts, and we release in stages, so the first usable part reaches you early instead of everything arriving at the end.",
+  },
+  {
+    q: "Which technologies do you use?",
+    a: "Mostly React and Next.js for the web, Flutter for iOS and Android, Node.js and NestJS for APIs, and PostgreSQL for data, hosted on Cloudflare or your own cloud. We pick the stack for the requirement, and we add AI features with Claude or OpenAI where they earn their place.",
+  },
+  {
     q: "How will we see progress?",
     a: "A demo every week — sometimes sooner. Each finished part is tested and handed to you for review as it is built, so changes surface early, and bigger changes come with a walkthrough and documentation. The full timeline is agreed in the written scope.",
   },
@@ -40,6 +52,14 @@ export const CONTACT_FAQS: Array<{ q: string; a: string }> = [
     a: "No. A few lines about the goal, the context and any constraints is enough to start. Discovery is where we work out the detail together.",
   },
   {
+    q: "What should I put in my brief?",
+    a: "What you want to build, fix or replace; who will use it; the tools or data it has to work with; and any date you are working towards. A few lines is enough — we work out the detail together in discovery.",
+  },
+  {
+    q: "Can you work on an existing product or codebase?",
+    a: "Yes. We begin with a code and architecture review, tell you plainly what is worth keeping, and then stabilise, extend or rebuild in stages — without stopping the business.",
+  },
+  {
     q: "Is the discovery call free?",
     a: "Yes. Discovery is free, and it comes before any commitment from you.",
   },
@@ -56,8 +76,8 @@ export const CONTACT_FAQS: Array<{ q: string; a: string }> = [
     a: "You do. The code, designs and IP belong to you.",
   },
   {
-    q: "Where is Owlsey based?",
-    a: "Our studio is in Surat, Gujarat, India, and our clients are businesses in India.",
+    q: "Where is Owlsey based, and do you work with clients outside India?",
+    a: "Our studio is in Surat, Gujarat, India, and we take on good projects from anywhere in the world. Discovery, weekly demos and reviews all run online, so you do not need to be in the same city — or the same country.",
   },
 ];
 

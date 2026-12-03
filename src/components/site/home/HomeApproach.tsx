@@ -18,7 +18,7 @@ export const HomeApproach: React.FC = () => (
       <div className="s-approach">
         <Mask>
           <h2 id="approach-title" className="s-h2" style={{ maxWidth: 560 }}>
-            Our approach to custom software
+            How we build custom software
           </h2>
         </Mask>
         <Subtitle right>How we work</Subtitle>
@@ -39,7 +39,7 @@ export const HomeApproach: React.FC = () => (
 
     <ProcessBand />
 
-    <section className="s-band s-band--ink s-section" aria-labelledby="principles-title" data-m-section data-dark>
+    <section className="s-band s-band--ink s-section s-glow-tl" aria-labelledby="principles-title" data-m-section data-dark>
       <Mask>
         <p id="principles-title" className="s-statement s-principles-statement">
           Requirement first, stack second — so the software fits how your business works, not the other way round.

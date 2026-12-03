@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { HOME_FAQS } from "@/data/faqs";
-import { Mask, Subtitle } from "../ui";
+import { Btn, Mask, Subtitle } from "../ui";
 
 type Faq = { q: string; a: string };
 
@@ -17,16 +17,26 @@ const schemaFor = (faqs: Faq[]) => ({
 });
 
 /** One answer open at a time; the panel animates to its own height. */
-export const HomeFaq: React.FC<{ faqs?: Faq[]; title?: string; id?: string; schema?: boolean }> = ({
+export const HomeFaq: React.FC<{
+  faqs?: Faq[];
+  title?: string;
+  id?: string;
+  schema?: boolean;
+  /** `split`: title (and link) in a left column, answers right — shorter band. */
+  layout?: "stacked" | "split";
+  more?: { href: string; label: string };
+}> = ({
   faqs = HOME_FAQS,
-  title = "Frequently Asked Questions",
+  title = "Questions about custom software development",
   id = "faq",
   schema = true,
+  layout = "stacked",
+  more,
 }) => {
   const [open, setOpen] = useState<number | null>(null);
 
   return (
-    <section id={id} className="s-band s-band--blue s-section" aria-labelledby={`${id}-title`} data-m-section data-dark>
+    <section id={id} className={`s-band s-band--blue s-section ${layout === "split" ? "s-faq--split" : ""}`} aria-labelledby={`${id}-title`} data-m-section data-dark>
       {schema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(faqs)) }} /> : null}
       <hr className="s-rule" />
       <div className="s-faq-head">
@@ -38,6 +48,13 @@ export const HomeFaq: React.FC<{ faqs?: Faq[]; title?: string; id?: string; sche
             {title}
           </h2>
         </Mask>
+        {more ? (
+          <div className="s-faq-more">
+            <Btn href={more.href} tone="white">
+              {more.label}
+            </Btn>
+          </div>
+        ) : null}
         <div>
           {faqs.map(({ q, a }, index) => {
             const isOpen = open === index;

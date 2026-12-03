@@ -8,18 +8,13 @@ import { SERVICE_CARDS } from "@/components/site/home/HomeServices";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
 import { ServiceRange, type RangeItem } from "@/components/site/services/ServiceRange";
 
-/* The four core services have their own pages; the rest are described on
-   this page, so their cards jump to the matching row below. */
-const ANCHORS: Record<string, string> = {
-  "Mobile apps": "#mobile-apps",
-  "Integrations & automation": "#integrations",
-  "AI & data features": "#ai-data",
-  "E-commerce & fintech": "#commerce-fintech",
-};
+/* Every service card opens its own page; the rows below summarise the
+   specialist services and link to their pages too. */
 
 const RANGE: RangeItem[] = [
   {
     id: "mobile-apps",
+    href: "/services/mobile-app-development",
     title: "Mobile apps",
     body: "Apps for your customers or your team in the field, built together with the web system and data they depend on — so both stay in step.",
     tag: "Customer apps / Field teams",
@@ -28,6 +23,7 @@ const RANGE: RangeItem[] = [
   },
   {
     id: "integrations",
+    href: "/services/integration-automation-services",
     title: "Integrations & automation",
     body: "APIs, automations and data flows that make the tools you already use work as one system — without copy-paste between them.",
     tag: "APIs / Data flows / Automation",
@@ -36,6 +32,7 @@ const RANGE: RangeItem[] = [
   },
   {
     id: "ai-data",
+    href: "/services/ai-integration-services",
     title: "AI & data features",
     body: "AI-assisted search, data-quality checks and reporting, added where they save real time for the people using the system.",
     tag: "Search / Data quality / Reporting",
@@ -44,10 +41,11 @@ const RANGE: RangeItem[] = [
   },
   {
     id: "commerce-fintech",
+    href: "/services/ecommerce-fintech-development",
     title: "E-commerce & fintech",
     body: "Commerce back offices, store tooling and payment-product portals, shaped around how orders, stock and customers actually move.",
     tag: "Commerce / Payments / Back office",
-    proof: ["lakshita-commerce-os", "commerce-sidecar", "crypto-gateway-docs"],
+    proof: ["jewellery-commerce-os", "commerce-sidecar", "crypto-gateway-docs"],
     Icon: ShoppingBag,
   },
   {
@@ -70,19 +68,19 @@ export default function ServicesContent() {
   return (
     <SitePage id="site-services" header="light">
       <LightHero
-        title="Our services"
+        title="Software development services"
         intro={
           <p>
-            Requirement-led software for teams that need a system, not another workaround. From custom platforms and SaaS
-            products to internal tools, integrations and mobile apps, we turn your requirements and practical engineering
-            judgement into software you own after launch.
+            Custom software, web applications, SaaS platforms, internal tools, mobile apps and integrations — for teams
+            that need a system, not another workaround. Every project starts with a free discovery and a written scope
+            with a fixed estimate, and the code is yours after launch.
           </p>
         }
       >
         <CardGrid
           level={2}
           className="s-svc-cards"
-          items={SERVICE_CARDS.map(({ title, href, Icon }) => ({ title, href: ANCHORS[title] ?? href, Icon }))}
+          items={SERVICE_CARDS.map(({ title, text, href, Icon }) => ({ title, note: text, href, Icon }))}
         />
       </LightHero>
 

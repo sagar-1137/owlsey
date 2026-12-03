@@ -51,6 +51,82 @@ body:has(.site)::after {
   overflow-x: clip;
 }
 
+/* Page accent. Each page takes one colour from the logo (see SitePage
+   `accent`); it re-points --s-blue, so the scrolled header, blue bands,
+   buttons and glows all follow. Deep shades keep white text at >= 4.5:1;
+   --s-spark is the bright logo colour, for shapes only (never text). */
+.site {
+  --s-spark: #4d6bff;
+  --glow-base: #050a3a;
+  --glow-a: #103cfd;
+  --glow-b: #fc00b8;
+  --glow-c: #00cafe;
+}
+
+/* Logo accents sit at ~4.8:1 against white, so text on their bands is pure
+   white: the usual 85% "muted" white would drop below 4.5:1. */
+.site[data-accent] .s-band--blue,
+.site[data-accent] .s-band--blue .s-faq-num {
+  --s-muted: #fff;
+  color: #fff;
+}
+
+/* A part that wears its own accent inside a page of another colour (blog
+   cards show each post's colour). Blue restates the defaults. */
+.s-accent[data-accent="blue"] {
+  --s-blue: #103cfd;
+  --s-indigo: #17018a;
+  --s-spark: #4d6bff;
+  --glow-base: #050a3a;
+  --glow-a: #103cfd;
+  --glow-b: #fc00b8;
+  --glow-c: #00cafe;
+}
+
+.site[data-accent="cyan"],
+.s-accent[data-accent="cyan"] {
+  --s-blue: #077c9d;
+  --s-indigo: #034e64;
+  --s-spark: #00cafe;
+  --glow-base: #021f2a;
+  --glow-a: #0a8fb5;
+  --glow-b: #103cfd;
+  --glow-c: #00ea6e;
+}
+
+.site[data-accent="green"],
+.s-accent[data-accent="green"] {
+  --s-blue: #05833b;
+  --s-indigo: #035424;
+  --s-spark: #00ea6e;
+  --glow-base: #022012;
+  --glow-a: #0a9a48;
+  --glow-b: #00cafe;
+  --glow-c: #fdb500;
+}
+
+.site[data-accent="magenta"],
+.s-accent[data-accent="magenta"] {
+  --s-blue: #d7009c;
+  --s-indigo: #8b0064;
+  --s-spark: #fc00b8;
+  --glow-base: #2a0020;
+  --glow-a: #d7009c;
+  --glow-b: #103cfd;
+  --glow-c: #fd2d00;
+}
+
+.site[data-accent="orange"],
+.s-accent[data-accent="orange"] {
+  --s-blue: #db2703;
+  --s-indigo: #921600;
+  --s-spark: #fd2d00;
+  --glow-base: #2a0800;
+  --glow-a: #db2703;
+  --glow-b: #fdb500;
+  --glow-c: #fc00b8;
+}
+
 @media (max-width: 767px) {
   .site {
     --s-pad: 20px;
@@ -512,7 +588,17 @@ body:has(.site)::after {
 
 .s-header.is-small,
 :where(html.s-small) .s-header:not(.is-side) {
-  background-color: rgba(16, 60, 253, 0.9);
+  background-color: color-mix(in srgb, var(--s-blue) 90%, transparent);
+}
+
+/* While the compact header still sits over a dark hero, it stays part of
+   the hero (tinted glass of the hero's own base) instead of jumping to the
+   bright accent bar; the accent bar takes over once the hero has passed. */
+:where(html.s-small.s-ohero) .s-header:not(.is-side) {
+  background-color: color-mix(in srgb, var(--glow-base) 55%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .s-header.is-small .s-header-wrap,
@@ -944,10 +1030,11 @@ body:has(.site)::after {
   color: #fff;
   overflow: hidden;
   isolation: isolate;
-  background: #1020d8;
+  background: var(--glow-base);
 }
 
-/* Gradient field standing in for a background video: slow sweeping light. */
+/* Hero light. The WebGL glow (HeroGlow) fades in over a CSS gradient made
+   from the same --glow-* tokens, which is also what shows without WebGL. */
 .s-hero-bg {
   position: absolute;
   inset: 0;
@@ -955,86 +1042,24 @@ body:has(.site)::after {
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(80% 70% at 100% 0%, rgba(103, 128, 255, 0.9), transparent 60%),
-    radial-gradient(90% 80% at 0% 100%, rgba(10, 18, 170, 0.9), transparent 70%),
-    linear-gradient(170deg, #2344f2 0%, #1330ee 40%, #1124dc 75%, #0e1ac0 100%);
+    radial-gradient(45% 60% at 78% 22%, var(--glow-a), transparent 70%),
+    radial-gradient(30% 40% at 98% 80%, color-mix(in srgb, var(--glow-b) 55%, transparent), transparent 70%),
+    radial-gradient(35% 35% at 45% 105%, color-mix(in srgb, var(--glow-c) 45%, transparent), transparent 70%),
+    var(--glow-base);
 }
 
-.s-hero-wave {
+.s-hero-glow {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease-out;
 }
 
-.s-hero-bg span {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(50px);
-  will-change: transform;
-}
-
-/* A pale arc of light */
-.s-hero-bg span:nth-child(1) {
-  width: 120%;
-  height: 60%;
-  left: -50%;
-  top: 2%;
-  background: radial-gradient(closest-side, rgba(178, 192, 255, 0.55), rgba(120, 140, 255, 0.2) 55%, transparent);
-  transform: rotate(18deg);
-  animation: s-wave-a 18s ease-in-out infinite alternate;
-}
-
-/* A deep fold below it */
-.s-hero-bg span:nth-child(2) {
-  width: 140%;
-  height: 55%;
-  left: -10%;
-  top: 35%;
-  background: radial-gradient(closest-side, rgba(6, 12, 150, 0.65), transparent);
-  transform: rotate(-14deg);
-  animation: s-wave-b 22s ease-in-out infinite alternate;
-}
-
-/* A second, softer highlight lower right */
-.s-hero-bg span:nth-child(3) {
-  width: 70%;
-  height: 50%;
-  right: -20%;
-  bottom: -10%;
-  background: radial-gradient(closest-side, rgba(70, 100, 255, 0.55), transparent);
-  animation: s-wave-c 16s ease-in-out infinite alternate;
-}
-
-@keyframes s-wave-a {
-  to {
-    transform: rotate(26deg) translate(18%, 10%);
-  }
-}
-
-@keyframes s-wave-b {
-  to {
-    transform: rotate(-6deg) translate(-8%, -12%);
-  }
-}
-
-@keyframes s-wave-c {
-  to {
-    transform: translate(-25%, -20%) scale(1.2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .s-hero-wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.s-hero-bg span {
-    animation: none;
-  }
+.s-hero-glow.is-on {
+  opacity: 1;
 }
 
 .s-hero-inner {
@@ -1173,6 +1198,7 @@ body:has(.site)::after {
     left: 0;
     top: 0;
     display: block;
+    margin-top: 16px;
     margin-bottom: 20px;
   }
 
@@ -1291,9 +1317,30 @@ body:has(.site)::after {
   z-index: 0;
   opacity: 0;
   background:
-    radial-gradient(70% 60% at 100% 10%, rgba(82, 104, 255, 0.95), transparent 70%),
-    linear-gradient(170deg, #17018a 0%, #1426e0 55%, #103cfd 100%);
+    radial-gradient(70% 60% at 100% 10%, color-mix(in srgb, var(--s-blue) 70%, #fff 30%), transparent 70%),
+    linear-gradient(170deg, var(--s-indigo) 0%, var(--s-blue) 100%);
   transition: opacity 0.3s ease-out;
+}
+
+.s-card-copy {
+  position: relative;
+  z-index: 1;
+  padding-right: 40px;
+}
+
+.s-card-desc {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 22px;
+  color: rgba(15, 17, 18, 0.7);
+  transition: color 0.3s ease-out;
+}
+
+.s-card:hover .s-card-desc,
+.s-card:focus-visible .s-card-desc,
+.s-card:hover .s-card-note,
+.s-card:focus-visible .s-card-note {
+  color: #fff;
 }
 
 .s-card-icon,
@@ -1795,7 +1842,7 @@ body:has(.site)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(16, 60, 253, 0.35), rgba(16, 60, 253, 0));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--s-blue) 35%, transparent), color-mix(in srgb, var(--s-blue) 0%, transparent));
   mix-blend-mode: screen;
   pointer-events: none;
 }
@@ -1980,18 +2027,18 @@ body:has(.site)::after {
 
 .s-sectors-bg--top {
   right: -15%;
-  top: -35%;
+  top: 2%;
   width: 70%;
   height: 90%;
-  background: radial-gradient(closest-side, rgba(16, 60, 253, 0.85), rgba(16, 60, 253, 0.2) 60%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--s-blue) 85%, transparent), color-mix(in srgb, var(--s-blue) 20%, transparent) 60%, transparent);
 }
 
 .s-sectors-bg--bottom {
   left: -20%;
-  bottom: -40%;
+  bottom: 2%;
   width: 60%;
   height: 80%;
-  background: radial-gradient(closest-side, rgba(16, 60, 253, 0.7), transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--s-blue) 70%, transparent), transparent);
 }
 
 .s-sectors-head {
@@ -2130,6 +2177,50 @@ body:has(.site)::after {
 
 .s-faq-body h2 {
   margin: 60px 0 90px;
+}
+
+/* Split layout: title and link on the left, answers on the right, so a
+   short list doesn't need a full-height band. */
+.s-faq--split {
+  padding-block: 90px;
+}
+
+.s-faq--split .s-faq-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+  grid-template-rows: auto 1fr;
+  gap: 24px var(--s-pad);
+  max-width: none;
+  margin: 40px 0 0;
+}
+
+.s-faq--split .s-faq-body h2 {
+  margin: 0;
+  max-width: 380px;
+}
+
+.s-faq--split .s-faq-body > :last-child {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+}
+
+.s-faq--split .s-faq-more {
+  align-self: start;
+}
+
+@media (max-width: 1023px) {
+  .s-faq--split .s-faq-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .s-faq--split .s-faq-body > :last-child {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .s-faq--split .s-faq-more {
+    order: 3;
+  }
 }
 
 .s-faq-item {
@@ -2465,6 +2556,12 @@ textarea.s-field {
   color: #d0daff;
 }
 
+/* The labels sit on the band before the footer: when that band is light
+   (legal pages end on paper), they turn dark so they stay readable. */
+main:has(> :last-child:not([data-dark])) + .s-footer .s-footer-sup {
+  color: rgba(15, 17, 18, 0.72);
+}
+
 .s-footer-sup .s-p9 {
   color: inherit;
 }
@@ -2631,7 +2728,7 @@ textarea.s-field {
 }
 
 .site .project-illustration .pi-panel-accent {
-  fill: rgba(16, 60, 253, 0.16);
+  fill: color-mix(in srgb, var(--s-blue) 16%, transparent);
   stroke: rgba(77, 104, 255, 0.6);
 }
 
@@ -2881,13 +2978,6 @@ textarea.s-field {
   isolation: isolate;
 }
 
-.s-hero-bg--still {
-  background:
-    radial-gradient(70% 80% at 100% 0%, rgba(120, 140, 255, 0.95), transparent 60%),
-    radial-gradient(80% 90% at 0% 100%, rgba(12, 20, 170, 0.95), transparent 70%),
-    linear-gradient(160deg, #2a49f6 0%, #1634ef 45%, #1128df 80%, #0f1fc8 100%);
-}
-
 .s-phero-inner {
   display: flex;
   flex: 1;
@@ -2935,6 +3025,360 @@ textarea.s-field {
   color: rgba(255, 255, 255, 0.9);
 }
 
+/* ---------- Ask AI about Owlsey (footer) ----------
+   Quiet by default, in the site's own language: small dashed squares with
+   white marks. Hover brings back each brand's colour and the page accent. */
+
+.s-askai {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.18);
+  max-width: 440px;
+}
+
+.s-askai-title {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.s-askai-list {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-askai-tile {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px dashed rgba(255, 255, 255, 0.35);
+  color: #fff;
+  transition: border-color 0.25s ease-out, background-color 0.25s ease-out;
+}
+
+.s-askai-tile svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Brand fills are attributes, so CSS can mute them to one tone. */
+.s-askai-tile:not(:hover):not(:focus-visible) svg * {
+  fill: currentColor;
+}
+
+.s-askai-tile:hover,
+.s-askai-tile:focus-visible {
+  border-style: solid;
+  border-color: var(--s-spark);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+/* ---------- Page accent through the page ----------
+   As on the reference, the page colour isn't only the hero: it lights the
+   dark bands' corners, the contact band, markers, bars, dots and links. */
+
+.s-band--ink.s-glow-tl,
+.s-band--ink.s-glow-bl,
+.s-band--ink.s-glow-tr {
+  background-repeat: no-repeat;
+}
+
+/* Each glow sits on the screen edge but stays clear of the band's top and
+   bottom, so it fades out inside the band instead of being cut by the next. */
+.s-band--ink.s-glow-tl,
+.s-band--ink.s-glow-tr,
+.s-band--ink.s-glow-bl {
+  --glow-wash: radial-gradient(closest-side, color-mix(in srgb, var(--glow-a) 55%, transparent), color-mix(in srgb, var(--glow-a) 18%, transparent) 55%, transparent);
+  background-image: var(--glow-wash);
+  background-size: min(62vw, 900px) min(84%, 760px);
+}
+
+.s-band--ink.s-glow-tl {
+  background-position: -22vw 8%;
+}
+
+.s-band--ink.s-glow-tr {
+  background-position: calc(100% + 22vw) 8%;
+}
+
+.s-band--ink.s-glow-bl {
+  background-position: -22vw 92%;
+}
+
+/* "+" markers and labels on light bands take the page colour. */
+.s-band--paper .s-subtitle .s-plus,
+.s-lhero .s-plus,
+.s-band--paper .s-svlabel .s-plus {
+  color: var(--s-blue);
+}
+
+.s-band--ink .s-subtitle .s-plus {
+  color: var(--s-spark);
+}
+
+.s-dots button[aria-current="true"]::before {
+  background: var(--s-blue);
+}
+
+.s-band--ink .s-dots button[aria-current="true"]::before {
+  background: var(--s-spark);
+}
+
+.s-value-bar {
+  background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--s-spark) 45%, #fff) 0 13px, transparent 13px 15px);
+}
+
+.s-footer-cols p a,
+.s-talk-links a {
+  text-decoration-color: var(--s-spark);
+}
+
+.s-talk-links svg {
+  color: var(--s-spark);
+}
+
+/* ---------- Hero data panel ---------- */
+
+/* Sits in the empty column right of the title, growing upward from the
+   title's baseline, so it never covers the heading. */
+.s-hpanel {
+  position: absolute;
+  left: calc(100% + var(--s-pad));
+  bottom: 0;
+  z-index: 1;
+  width: calc(50% - var(--s-pad));
+  max-width: 380px;
+  padding: 22px 22px 24px;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  background: color-mix(in srgb, var(--glow-base) 62%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #fff;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.s-hpanel::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: -1px;
+  width: 44px;
+  height: 3px;
+  background: var(--s-spark);
+}
+
+.s-hpanel-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.s-hpanel-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s-spark);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--s-spark) 60%, transparent);
+  animation: s-hpanel-pulse 2.4s ease-out infinite;
+}
+
+@keyframes s-hpanel-pulse {
+  70%,
+  100% {
+    box-shadow: 0 0 0 9px transparent;
+  }
+}
+
+.s-hpanel-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 16px;
+  margin-top: 20px;
+}
+
+.s-hpanel-stats:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.s-hpanel-stats dd {
+  font-size: 34px;
+  line-height: 38px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.s-hpanel-stats dt {
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 17px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.s-hpanel-block {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.35);
+}
+
+.s-hpanel-sub {
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.s-hpanel-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-hpanel-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  padding: 8px 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.s-hpanel-rows li + li .s-hpanel-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+a.s-hpanel-row:hover .s-hpanel-row-name,
+a.s-hpanel-row:focus-visible .s-hpanel-row-name {
+  text-decoration: underline;
+  text-decoration-color: var(--s-spark);
+  text-underline-offset: 3px;
+}
+
+.s-hpanel-row-value {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.s-hpanel-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.s-hpanel-bar > span {
+  display: block;
+  width: var(--share);
+  height: 100%;
+  background: var(--s-spark);
+  transform-origin: left;
+  animation: s-hpanel-fill 1.2s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes s-hpanel-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.s-hpanel-steps {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.s-hpanel-steps li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+}
+
+.s-hpanel-steps li + li {
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.s-hpanel-steps li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+.s-hpanel-steps li:first-child > span {
+  border: 0;
+  background: var(--s-spark);
+  color: var(--glow-base);
+  font-weight: 600;
+}
+
+.s-hpanel-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-hpanel-chips li {
+  padding: 4px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-hpanel-dot,
+  .s-hpanel-bar > span {
+    animation: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .s-phero-title:has(> .s-hpanel) {
+    display: contents;
+  }
+
+  .s-phero-title:has(> .s-hpanel) > .s-mask {
+    margin-bottom: 40px;
+  }
+
+  .s-phero-inner:has(.s-hpanel) {
+    display: flex;
+  }
+
+  .s-hpanel {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    order: 2;
+    width: auto;
+    max-width: 520px;
+    margin-top: 36px;
+  }
+}
+
 /* ---------- Light hero ---------- */
 
 .s-lhero {
@@ -2957,7 +3401,7 @@ textarea.s-field {
   height: 90vh;
   max-height: 820px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(16, 60, 253, 0.9), rgba(16, 60, 253, 0.35) 55%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--s-blue) 90%, transparent), color-mix(in srgb, var(--s-blue) 35%, transparent) 55%, transparent);
   filter: blur(40px);
   pointer-events: none;
 }
@@ -4193,8 +4637,10 @@ textarea.s-field {
   height: 100%;
 }
 
+/* Both layers take the colours of the page being left (set on click by
+   PageTransition): the hero's dark base, then the page accent on top. */
 .pt-layer--ink {
-  fill: var(--s-ink, #0f1112);
+  fill: var(--glow-base, var(--s-ink, #0f1112));
 }
 
 .pt-layer--blue {

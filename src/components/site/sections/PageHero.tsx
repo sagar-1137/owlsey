@@ -1,4 +1,5 @@
 import React from "react";
+import { HeroGlow } from "../HeroGlow";
 import Link from "next/link";
 
 type Crumb = { label: string; href?: string };
@@ -24,13 +25,17 @@ export const GradientHero: React.FC<{
   lead: React.ReactNode[];
   crumbs?: Crumb[];
   aside?: React.ReactNode;
-}> = ({ title, lead, crumbs, aside }) => (
+  /** A HeroPanel with this page's own data. */
+  panel?: React.ReactNode;
+  seed?: number;
+}> = ({ title, lead, crumbs, aside, panel, seed }) => (
   <section className="s-phero" aria-labelledby="page-title" data-dark>
-    <div className="s-hero-bg s-hero-bg--still" aria-hidden="true">
-      <span />
+    <div className="s-hero-bg" aria-hidden="true">
+      <HeroGlow seed={seed} />
     </div>
     <div className="s-phero-inner">
       <div className="s-phero-title">
+        {panel}
         <Crumbs items={crumbs} />
         <span className="s-plus" aria-hidden="true" />
         <div className="s-mask">

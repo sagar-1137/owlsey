@@ -25,10 +25,17 @@ export type ServicePage = {
   heading: { before: string; accent: string; after?: string };
   intro: string;
   fits: string[];
+  /** The page-colour statement band (mid-page, as on the reference). */
+  statement: { label: string; text: string };
   offers: Array<{ title: string; text: string; href?: string }>;
   projects: string[];
   faqs: Array<{ q: string; a: string }>;
 };
+
+import { page as mobileApps } from "./services/mobile-app-development";
+import { page as integrations } from "./services/integration-automation-services";
+import { page as aiFeatures } from "./services/ai-integration-services";
+import { page as commerceFintech } from "./services/ecommerce-fintech-development";
 
 const PROCESS_FAQ_COST = {
   q: "How much does it cost?",
@@ -51,6 +58,10 @@ export const SERVICE_PAGES: ServicePage[] = [
     heading: { before: "Custom software, built in", accent: "Surat" },
     intro:
       "Owlsey is a custom software development company in Surat, Gujarat. We design, build and support software shaped around how your business actually runs — not a template bent to fit it. Since 2020 we have delivered 28+ projects for growing businesses.",
+    statement: {
+      label: "Why custom software",
+      text: "Off-the-shelf tools make your team work their way, and the gaps get filled with spreadsheets. Custom software follows how your business already works — and because the code and IP are yours, it can keep growing with you.",
+    },
     fits: [
       "Spreadsheets and manual handoffs are slowing the team down",
       "Ready-made tools cover part of the job and the rest is workarounds",
@@ -78,11 +89,11 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "Link your CRM, ERP, payments and other tools so data moves without copy-paste.",
       },
     ],
-    projects: ["lakshita-commerce-os", "gympro", "hr-project-workspace", "owlsey-console"],
+    projects: ["jewellery-commerce-os", "gympro", "hr-project-workspace", "owlsey-console"],
     faqs: [
       {
-        q: "Do you only work with businesses in Surat?",
-        a: "No. Owlsey is based in Surat, Gujarat and works with clients across India. Discovery, weekly demos and reviews run online, so you do not need to be in the same city.",
+        q: "Do you only work with businesses in Surat or India?",
+        a: "No. Owlsey is based in Surat, Gujarat, India, and takes on projects from anywhere in the world. Discovery, weekly demos and reviews run online, so you do not need to be in the same city or country.",
       },
       PROCESS_FAQ_COST,
       {
@@ -95,13 +106,17 @@ export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "web-application-development",
     name: "Web application development",
-    metaTitle: "Web Application Development Company in Surat | Owlsey",
+    metaTitle: "Web Application Development Services | Owlsey",
     metaDescription:
-      "Custom web applications — customer portals, dashboards and business platforms — designed, built and supported by Owlsey in Surat, India.",
+      "Custom web applications — customer portals, dashboards and business platforms — designed, built and supported by Owlsey for businesses in any country.",
     kicker: "Web application development",
     heading: { before: "Web applications that fit the", accent: "work" },
     intro:
       "Customer portals, booking systems, dashboards and business platforms, built as fast and secure web apps that your team and your customers actually use. Designed, built and supported by Owlsey from Surat.",
+    statement: {
+      label: "Built around the daily work",
+      text: "A web application only earns its place if people open it every day. We design around the real workflow — who logs in, what they need to see, what they need to change — and build it to keep up as the business and its data grow.",
+    },
     fits: [
       "Customers need to log in, order, book or track something online",
       "Your team runs the business across disconnected tools",
@@ -127,7 +142,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "We review the code and architecture, keep what works, and stabilise, extend or rebuild in stages.",
       },
     ],
-    projects: ["lakshita-commerce-os", "gympro", "owlsey-console"],
+    projects: ["jewellery-commerce-os", "gympro", "owlsey-console"],
     faqs: [
       {
         q: "Which framework do you build web apps with?",
@@ -149,11 +164,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "SaaS development",
     metaTitle: "SaaS Product Development Company in India | Owlsey",
     metaDescription:
-      "Owlsey builds SaaS products — accounts, subscriptions, billing and roles — and runs its own SaaS in production. Based in Surat, Gujarat, India.",
+      "Owlsey builds SaaS products — accounts, subscriptions, billing and roles — and runs its own SaaS in production. A studio in India, building for clients anywhere.",
     kicker: "SaaS product development",
     heading: { before: "SaaS, built by a team that", accent: "runs", after: " one" },
     intro:
       "We build subscription products with accounts, billing and roles, ready to sell to many customers. We also build and run our own SaaS in production — releases, uptime and support included — so your product gets a team that knows what running one takes.",
+    statement: {
+      label: "Life after launch",
+      text: "Launching a SaaS is the start. Accounts, billing, roles, releases and uptime are what keep customers paying — and because we run SaaS products of our own, we build for the months after launch, not just for launch day.",
+    },
     fits: [
       "You want to turn an internal tool or idea into a product you sell",
       "You need a first version in customers' hands, then grow it",
@@ -171,7 +190,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         title: "Subscriptions & billing",
-        text: "Plans, renewals and invoicing built into the product — including GST billing for India.",
+        text: "Plans, renewals and invoicing built into the product — including local tax rules such as GST in India.",
       },
       {
         title: "Running it after launch",
@@ -200,11 +219,15 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: "Internal tools & ERP",
     metaTitle: "Internal Tools & Custom ERP Software Development | Owlsey",
     metaDescription:
-      "Dashboards, admin panels, HR and workflow systems that replace spreadsheets and manual handoffs — custom built and supported by Owlsey in Surat.",
+      "Dashboards, admin panels, HR and workflow systems that replace spreadsheets and manual handoffs — custom built and supported by Owlsey, wherever your team works.",
     kicker: "Internal tools & custom ERP",
     heading: { before: "Internal tools that replace the", accent: "spreadsheet" },
     intro:
       "Dashboards, admin panels, approval flows and ERP-style systems shaped around how your team already works, so repeated manual work and spreadsheet handoffs go away — and the data finally lives in one place.",
+    statement: {
+      label: "From spreadsheets to one system",
+      text: "When approvals, attendance or reporting live in spreadsheets and chat threads, hours go into chasing instead of doing. An internal tool puts the process in one place, with the rules your team already follows.",
+    },
     fits: [
       "Work moves between people through spreadsheets, chats and email",
       "Nobody trusts the numbers because they live in five places",
@@ -229,7 +252,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "Your CRM, payments and other tools linked in, so data moves without copy-paste.",
       },
     ],
-    projects: ["hr-project-workspace", "retention-panel", "lakshita-commerce-os", "owlsey-console"],
+    projects: ["hr-project-workspace", "retention-panel", "jewellery-commerce-os", "owlsey-console"],
     faqs: [
       {
         q: "Why not use a ready-made ERP?",
@@ -246,6 +269,11 @@ export const SERVICE_PAGES: ServicePage[] = [
       PROCESS_FAQ_COST,
     ],
   },
+  // Specialist services: one file each in ./services (written in parallel).
+  mobileApps,
+  integrations,
+  aiFeatures,
+  commerceFintech,
 ];
 
 export const getServicePage = (slug: string) => SERVICE_PAGES.find((page) => page.slug === slug);

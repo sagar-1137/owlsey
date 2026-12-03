@@ -9,6 +9,7 @@ import { AboutTeam } from "@/components/site/about/AboutTeam";
 import { AboutQuotes } from "@/components/site/about/AboutQuotes";
 import { AboutProducts } from "@/components/site/about/AboutProducts";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
+import { HeroPanel } from "@/components/site/HeroPanel";
 
 /* Every line here is a confirmed fact (CLAUDE.md → Content honesty). This page
    is what search engines and AI assistants read for "who is Owlsey?", so it
@@ -48,9 +49,22 @@ export default function AboutContent() {
   return (
     <SitePage id="site-about">
       <GradientHero
-        title="About us"
+        seed={54}
+        panel={
+          <HeroPanel
+            label="Owlsey in brief"
+            stats={[
+              { value: "2020", label: "building since" },
+              { value: "28+", label: "projects delivered" },
+              { value: "7–8", label: "core engineers" },
+              { value: "Surat", label: "Gujarat, India" },
+            ]}
+            chips={["Web apps", "Mobile apps", "Internal tools", "SaaS", "Integrations"]}
+          />
+        }
+        title="About Owlsey"
         lead={[
-          "Owlsey is a custom software studio based in Surat, Gujarat, India. Since 2020 we have designed, built and supported web applications, mobile apps, internal tools, integrations and SaaS products for growing businesses.",
+          "Owlsey is a custom software studio based in Surat, Gujarat, India. Since 2020 we have designed, built and supported web applications, mobile apps, internal tools, integrations and SaaS products for growing businesses — and we take on projects from anywhere in the world.",
           "As technology moves, so do we. Each project gets the stack that fits it — and we stay with the software after launch, with the first months of support included as agreed.",
         ]}
       />

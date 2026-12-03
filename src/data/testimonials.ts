@@ -18,7 +18,7 @@ export type Testimonial = {
  *   quote: "<the client's exact words>",
  *   name: "<their name>",
  *   role: "<role>, <company>",
- *   project: "lakshita-commerce-os",
+ *   project: "jewellery-commerce-os",
  * },
  */
 export const TESTIMONIALS: Testimonial[] = [

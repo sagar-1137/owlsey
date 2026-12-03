@@ -62,12 +62,12 @@
 .x-voices-glow {
   position: absolute;
   right: -10%;
-  top: -40%;
+  top: 2%;
   z-index: -1;
   width: 75%;
-  height: 120%;
+  height: 90%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(16, 60, 253, 0.85), rgba(16, 60, 253, 0.3) 55%, transparent);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--s-blue) 85%, transparent), color-mix(in srgb, var(--s-blue) 30%, transparent) 55%, transparent);
   filter: blur(50px);
   pointer-events: none;
 }

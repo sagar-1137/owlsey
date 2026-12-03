@@ -1,4 +1,5 @@
 import React from "react";
+import { AskAi } from "./AskAi";
 import Link from "next/link";
 import { SERVICE_PAGES } from "@/data/servicePages";
 import { Btn, Mask } from "./ui";
@@ -12,6 +13,7 @@ const company = [
   { label: "How we work", href: "/experience" },
   { label: "About Owlsey", href: "/about" },
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -47,6 +49,7 @@ export const SiteFooter: React.FC = () => (
           <Btn href="/contact" tone="blue">
             Start a project
           </Btn>
+          <AskAi />
         </div>
 
         <div className="s-footer-cols">

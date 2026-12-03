@@ -3,7 +3,7 @@ import { Btn, Mask, Subtitle } from "../ui";
 
 const VALUES = [
   {
-    text: "Since 2020 we have delivered 28+ projects for growing businesses in India — client systems, and SaaS products we build and run ourselves.",
+    text: "Since 2020 we have delivered 28+ projects for growing businesses — client systems, and SaaS products we build and run ourselves.",
     count: 28,
     unit: "+",
     label: "projects delivered since 2020",

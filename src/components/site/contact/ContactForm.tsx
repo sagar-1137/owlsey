@@ -7,7 +7,9 @@ import { NeedPicker } from "../NeedPicker";
 
 
 /* Optional qualifiers. "Not sure" is a first-class answer so nobody is blocked. */
-const BUDGETS = ["Under ₹5L", "₹5–15L", "₹15–40L", "₹40L+", "Not sure yet"];
+/* In US dollars, so a client in any country reads them the same way.
+   Roughly the old rupee bands (₹5L / 15L / 40L), rounded. */
+const BUDGETS = ["Under $5k", "$5k–15k", "$15k–50k", "$50k+", "Not sure yet"];
 const TIMELINES = ["As soon as possible", "1–3 months", "3–6 months", "Flexible"];
 
 /** The Pages Function relays to Owlsey Console using a server-side product key. */

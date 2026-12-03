@@ -21,9 +21,9 @@ const caseFor = (slug?: string) => {
 
 export default function TestimonialsContent() {
   return (
-    <SitePage id="site-testimonials" header="light">
+    <SitePage id="site-testimonials" accent="magenta" header="light">
       <LightHero
-        title="What clients say about working with us"
+        title="Client testimonials: what working with Owlsey is like"
         intro={
           <p>
             Words from the people we build for — in their own words. Where a client works under NDA, we leave

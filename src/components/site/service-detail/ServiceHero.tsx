@@ -1,4 +1,5 @@
 import React from "react";
+import { HeroGlow } from "../HeroGlow";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 
@@ -12,13 +13,16 @@ export const ServiceHero: React.FC<{
   title: React.ReactNode;
   lead: React.ReactNode[];
   Icon: LucideIcon;
-}> = ({ crumbs, title, lead, Icon }) => (
+  panel?: React.ReactNode;
+  seed?: number;
+}> = ({ crumbs, title, lead, Icon, panel, seed }) => (
   <section className="s-phero s-svh" aria-labelledby="page-title" data-dark>
-    <div className="s-hero-bg s-hero-bg--still" aria-hidden="true">
-      <span />
+    <div className="s-hero-bg" aria-hidden="true">
+      <HeroGlow seed={seed} />
     </div>
     <div className="s-phero-inner">
       <div className="s-phero-title">
+        {panel}
         <nav aria-label="Breadcrumb" className="s-crumbs">
           {crumbs.map((item, index) => (
             <React.Fragment key={item.label}>

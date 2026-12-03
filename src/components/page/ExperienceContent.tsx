@@ -9,6 +9,8 @@ import { CardGrid } from "@/components/site/sections/CardGrid";
 import { SERVICE_CARDS } from "@/components/site/home/HomeServices";
 import { HomeFaq } from "@/components/site/home/HomeFaq";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
+import { HeroPanel } from "@/components/site/HeroPanel";
+import { PROCESS_STEPS } from "@/components/site/sections/ProcessBand";
 import { ExpStages, type Stage } from "@/components/site/experience/ExpStages";
 import { ExpVoices } from "@/components/site/experience/ExpVoices";
 import { ExpApproach } from "@/components/site/experience/ExpApproach";
@@ -63,9 +65,17 @@ const STAGES: Stage[] = [
 
 export default function ExperienceContent() {
   return (
-    <SitePage id="site-experience">
+    <SitePage id="site-experience" accent="cyan">
       <GradientHero
-        title="How we work"
+        seed={77}
+        panel={
+          <HeroPanel
+            label="How a project runs"
+            steps={PROCESS_STEPS.map((step) => step.title)}
+            chips={["Code & IP yours", "NDA on request", "Reply in 3 business days"]}
+          />
+        }
+        title="Our software development process"
         lead={[
           "Every engagement follows the same route: a free discovery, a written scope with a fixed estimate, a build you see every week, and support after launch.",
           "You talk to the engineers who build your software from the first call to handover — and the code, designs and IP are yours at the end.",

@@ -46,10 +46,10 @@ export type ProjectCase = {
 
 export const PROJECT_CASES: ProjectCase[] = [
   {
-    slug: "lakshita-commerce-os",
+    slug: "jewellery-commerce-os",
     index: "01",
     label: "Jewellery commerce",
-    title: "Lakshita Jewels OS",
+    title: "Jewellery Commerce OS",
     eyebrow: "Catalogue / Inventory / Admin",
     summary: "Jewellery commerce and back-office control in one connected system.",
     body: "Designed to keep the customer-facing catalogue and internal jewellery operations connected through one dependable control layer.",
@@ -66,8 +66,9 @@ export const PROJECT_CASES: ProjectCase[] = [
       { label: "Core system", value: "Commerce + admin" },
       { label: "Main gain", value: "Central control" },
     ],
-    image: "/images/projects/lakshita.webp",
-    url: "https://lakshitajewels.com",
+    // Shown like NDA work at the owner's request: no name, screens or live link.
+    kind: "client",
+    confidential: true,
   },
   {
     slug: "gympro",

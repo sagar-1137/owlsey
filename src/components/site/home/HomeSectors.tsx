@@ -35,7 +35,7 @@ export const HomeSectors: React.FC = () => {
         <div>
           <Mask>
             <h2 id="sectors-title" className="s-h2">
-              Sectors we&apos;ve shipped in
+              Industries we build software for
             </h2>
           </Mask>
           <Mask kind="text">

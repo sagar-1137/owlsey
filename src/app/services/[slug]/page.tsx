@@ -62,10 +62,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
         description: page.metaDescription,
         url,
         provider: { "@id": `${SITE_URL}/#organization` },
-        areaServed: [
-          { "@type": "City", name: "Surat" },
-          { "@type": "Country", name: "India" },
-        ],
+        areaServed: { "@type": "Place", name: "Worldwide" },
       },
       {
         "@type": "BreadcrumbList",

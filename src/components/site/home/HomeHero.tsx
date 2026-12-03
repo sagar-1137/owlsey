@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { HeroWave } from "./HeroWave";
+import { HeroGlow } from "../HeroGlow";
 import { Btn } from "../ui";
 
 /** Confirmed facts only (CLAUDE.md → Content honesty). */
@@ -45,15 +45,14 @@ export const HomeHero: React.FC = () => {
   return (
     <section className="s-hero" aria-labelledby="hero-title" data-dark>
       <div className="s-hero-bg" aria-hidden="true">
-        <HeroWave />
-        <span />
+        <HeroGlow />
       </div>
 
       <div className="s-hero-inner">
         <div className="s-hero-title">
           <div className="s-mask">
             <h1 id="hero-title" className="s-h1" data-m-hero>
-              Custom Software Development Studio
+              Custom software development for growing businesses
             </h1>
           </div>
           <span className="s-plus" aria-hidden="true" />
@@ -76,9 +75,9 @@ export const HomeHero: React.FC = () => {
           <div className="s-hero-info">
             <div className="s-mask">
               <p data-m-hero>
-                Owlsey is a custom software studio in Surat, India. Since 2020 we have designed, built and supported 28+ web
-                apps, mobile products and internal tools for growing businesses — with a free discovery, a fixed estimate,
-                and code that belongs to you.
+                When spreadsheets and off-the-shelf tools stop keeping up, we design and build the software your business
+                actually runs on — web apps, SaaS platforms, mobile apps and internal tools. 28+ projects since 2020, from our
+                studio in Surat, India, for clients wherever they are. Free discovery, a fixed estimate, and the code is yours.
               </p>
             </div>
             <div className="s-hero-btns">

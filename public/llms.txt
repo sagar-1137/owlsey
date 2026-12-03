@@ -4,7 +4,7 @@
 
 ## Key facts
 
-- Location: Surat, Gujarat, India; works with clients in India.
+- Location: Surat, Gujarat, India. Takes on projects from any country; discovery, weekly demos and reviews run online.
 - Building software since 2020; 28+ projects delivered.
 - Team: 7–8 core engineers plus a specialist network.
 - Engagement: free discovery, then a written scope and a fixed estimate before any build work starts.
@@ -47,13 +47,29 @@
   - [Web application development](https://owlsey.com/services/web-application-development)
   - [SaaS product development](https://owlsey.com/services/saas-development)
   - [Internal tools & custom ERP](https://owlsey.com/services/internal-tools-development)
+  - [Mobile app development](https://owlsey.com/services/mobile-app-development)
+  - [Integrations & automation](https://owlsey.com/services/integration-automation-services)
+  - [AI & data features](https://owlsey.com/services/ai-integration-services)
+  - [E-commerce & fintech](https://owlsey.com/services/ecommerce-fintech-development)
 - [Projects](https://owlsey.com/projects): case studies and Owlsey's own products
 - [About](https://owlsey.com/about): who Owlsey is, where it is based and how it works
 - [Process & experience](https://owlsey.com/experience): how a project runs from brief to release
 - [Sectors](https://owlsey.com/sectors): industries Owlsey has shipped software for and what it built in each
+  - [Gyms & fitness software](https://owlsey.com/sectors/gym-fitness-software)
+  - [HR & attendance software](https://owlsey.com/sectors/hr-attendance-software)
+  - [Retail & jewellery software](https://owlsey.com/sectors/retail-jewellery-software)
 - [Testimonials](https://owlsey.com/testimonials): what clients say about working with Owlsey
+- [Blog](https://owlsey.com/blog): practical articles on custom software cost, build vs buy, SaaS, internal tools and writing a brief
 - [FAQ](https://owlsey.com/faq): cost, process, ownership, NDAs, takeovers and support after launch
 - [Start a project](https://owlsey.com/contact): share a requirement or question
+
+## Articles
+
+- [How much does custom software cost in India?](https://owlsey.com/blog/custom-software-cost-india): What decides the cost of custom software in India — scope, roles, integrations, data and support — and how a fixed estimate is built before any code is written.
+- [Custom software vs off-the-shelf: how to decide](https://owlsey.com/blog/custom-software-vs-off-the-shelf): When a ready-made tool is the right call, the signs your business has outgrown it, and the middle path of extending what you already use — a practical guide.
+- [Building a SaaS product: what it takes after launch](https://owlsey.com/blog/saas-product-after-launch): Launch is the start of a SaaS product. Lessons from running our own — onboarding, subscriptions, multi-branch data, integrations, releases and support.
+- [Replacing spreadsheets with an internal tool: where to start](https://owlsey.com/blog/replace-spreadsheets-with-internal-tool): How to move a team off spreadsheets without stopping the business: pick one workflow, keep the original records, set roles, migrate in stages and run in parallel.
+- [How to write a software brief (with a template)](https://owlsey.com/blog/how-to-write-a-software-brief): A software brief does not need to be a specification. The four things to include, what to leave out, and a short template you can copy and send today.
 
 ## Optional
 

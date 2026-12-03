@@ -47,10 +47,10 @@ const panels: Panel[] = [
       { label: "Web application development", href: "/services/web-application-development", Icon: AppWindow },
       { label: "SaaS development", href: "/services/saas-development", Icon: Layers },
       { label: "Internal tools & ERP", href: "/services/internal-tools-development", Icon: LayoutDashboard },
-      { label: "Mobile apps", href: "/services#mobile-apps", Icon: Smartphone },
-      { label: "Integrations & automation", href: "/services#integrations", Icon: Workflow },
-      { label: "AI & data features", href: "/services#ai-data", Icon: BrainCircuit },
-      { label: "E-commerce & fintech", href: "/services#commerce-fintech", Icon: ShoppingBag },
+      { label: "Mobile apps", href: "/services/mobile-app-development", Icon: Smartphone },
+      { label: "Integrations & automation", href: "/services/integration-automation-services", Icon: Workflow },
+      { label: "AI & data features", href: "/services/ai-integration-services", Icon: BrainCircuit },
+      { label: "E-commerce & fintech", href: "/services/ecommerce-fintech-development", Icon: ShoppingBag },
     ],
   },
   {
@@ -62,7 +62,7 @@ const panels: Panel[] = [
     more: { label: "View all projects", href: "/projects" },
     links: [
       { label: "All projects", href: "/projects", Icon: FolderKanban },
-      { label: "Sectors we've shipped in", href: "/sectors", Icon: Building2 },
+      { label: "Industries we build for", href: "/sectors", Icon: Building2 },
       { label: "Client testimonials", href: "/testimonials", Icon: MessageSquareQuote },
     ],
   },
@@ -71,7 +71,7 @@ const panels: Panel[] = [
     label: "About us",
     href: "/about",
     title: "About us",
-    text: "A small, senior studio in Surat, India — building custom software since 2020.",
+    text: "A small, senior studio in Surat, India, building custom software since 2020 — for clients anywhere.",
     more: { label: "About Owlsey", href: "/about" },
     links: [
       { label: "About Owlsey", href: "/about", Icon: Building2 },
@@ -83,6 +83,7 @@ const panels: Panel[] = [
 
 const secondary = [
   { label: "Testimonials", href: "/testimonials" },
+  { label: "Blog", href: "/blog" },
   { label: "FAQ", href: "/faq" },
 ];
 
@@ -177,7 +178,7 @@ export const SiteHeader: React.FC<{ tone?: "dark" | "light" }> = ({ tone = "dark
           restored scroll) shows the compact header at once, not after hydration. */}
       <script
         dangerouslySetInnerHTML={{
-          __html: `(function(){var d=document.documentElement;function u(){var y=window.scrollY;if(y>60)d.classList.add("s-small");else if(y<70)d.classList.remove("s-small")}u();addEventListener("scroll",u,{passive:true})})();`,
+          __html: `(function(){var d=document.documentElement;function u(){var y=window.scrollY;if(y>60)d.classList.add("s-small");else if(y<70)d.classList.remove("s-small");var h=document.querySelector(".s-hero,.s-phero");d.classList.toggle("s-ohero",!!h&&h.getBoundingClientRect().bottom>72)}u();addEventListener("scroll",u,{passive:true});addEventListener("DOMContentLoaded",u)})();`,
         }}
       />
       <header

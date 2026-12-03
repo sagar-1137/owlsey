@@ -61,7 +61,7 @@ export const HomeTalk: React.FC<{ intro?: string }> = ({
   };
 
   return (
-    <section id="contact" className="s-band s-band--ink s-section" aria-labelledby="talk-title" data-m-section data-dark>
+    <section id="contact" className="s-band s-band--ink s-section s-glow-bl" aria-labelledby="talk-title" data-m-section data-dark>
       <div className="s-talk">
         <div className="s-talk-intro">
           <Mask>

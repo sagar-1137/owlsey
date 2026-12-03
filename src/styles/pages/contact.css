@@ -241,52 +241,289 @@ textarea.c-field {
 
 .c-offices {
   padding-top: 60px;
+  padding-bottom: 40px;
+}
+
+.c-office-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--s-pad);
+  align-items: end;
+}
+
+.c-office-intro {
+  max-width: 460px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--s-muted);
 }
 
 .c-office {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 30px var(--s-pad);
-  margin-top: 30px;
-  padding-block: 50px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--s-pad);
+  margin-top: 40px;
+  padding-block: 40px 10px;
   border-top: 1px dashed var(--s-line);
-  border-bottom: 1px dashed var(--s-line);
-}
-
-.c-office-visual {
-  grid-column: 1 / span 2;
-  grid-row: 1 / span 2;
-  width: calc(100% - 110px);
-  max-width: 455px;
-  margin-left: 110px;
-  aspect-ratio: 455 / 170;
-  overflow: hidden;
 }
 
 .c-map {
+  position: relative;
+  height: clamp(300px, 32vw, 440px);
+  overflow: hidden;
+  border: 1px dashed var(--s-line);
+  background: color-mix(in srgb, var(--s-blue) 12%, #eef0f6);
+}
+
+.c-map iframe {
   display: block;
   width: 100%;
   height: 100%;
+  border: 0;
+  filter: grayscale(1) contrast(1.05) brightness(1.04);
 }
 
-.c-office-name {
-  grid-column: 3 / span 2;
+/* Tints the grey map with the page accent without blocking pan and zoom. */
+.c-map::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--s-blue);
+  mix-blend-mode: color;
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-.c-office-reach,
-.c-office-address {
+.c-map-chip {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--s-ink);
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.c-map-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--s-spark);
+}
+
+.c-office-list {
+  margin-top: 24px;
+}
+
+.c-office-list > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--s-line);
+  font-size: 17px;
+  line-height: 26px;
+}
+
+.c-office-list dt {
+  color: var(--s-muted);
+}
+
+.c-office-list a {
+  display: inline-block;
+  padding-block: 2px;
+  text-decoration: underline;
+  text-decoration-color: var(--s-blue);
+  text-underline-offset: 4px;
+}
+
+.c-office-maps {
   display: flex;
-  flex-direction: column;
-  gap: 14px;
-  font-size: 18px;
-  line-height: 32px;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  margin-top: 26px;
+  font-size: 15px;
 }
 
-.c-office-reach a:hover {
+.c-office-maps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 4px;
+}
+
+.c-office-maps a:hover {
   text-decoration: underline;
 }
 
-.c-office-address {
+.c-office-maps svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- What happens next: four steps in a row ---------- */
+
+.c-steps-sec {
+  padding-block: 40px 100px;
+}
+
+.c-steps-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px var(--s-pad);
+  align-items: end;
+  padding-top: 40px;
+  border-top: 1px dashed var(--s-line);
+}
+
+.c-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 44px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-steps li {
+  position: relative;
+  padding: 24px 24px 28px;
+  border: 1px dashed var(--s-line);
+}
+
+.c-step-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--s-ink);
+  color: #fff;
+  font-size: 13px;
+}
+
+.c-steps li:first-child .c-step-num {
+  background: var(--s-blue);
+}
+
+.c-step-when {
+  margin-top: 26px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.c-step-title {
+  margin-top: 6px;
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 500;
+}
+
+.c-step-body {
+  margin-top: 10px;
+  font-size: 15px;
+  line-height: 23px;
+  color: var(--s-muted);
+}
+
+@media (max-width: 1023px) {
+  .c-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .c-steps-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 559px) {
+  .c-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Phones: number beside the text, so four steps stay short. */
+  .c-steps li {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    column-gap: 16px;
+    padding: 18px;
+  }
+
+  .c-step-num {
+    grid-row: 1 / span 3;
+  }
+
+  .c-step-when {
+    margin-top: 0;
+  }
+
+  .c-step-title {
+    margin-top: 2px;
+    font-size: 19px;
+    line-height: 26px;
+  }
+
+  .c-step-body {
+    margin-top: 4px;
+  }
+}
+
+/* ---------- Brief checklist (hero) ---------- */
+
+.c-brief {
+  max-width: 360px;
+  margin-top: 36px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--s-line);
+}
+
+.c-brief-title {
+  margin-bottom: 10px;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--s-muted);
+}
+
+.c-brief ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.c-brief li {
+  position: relative;
+  padding: 5px 0 5px 22px;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.c-brief li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 13px;
+  width: 10px;
+  height: 1.5px;
+  background: var(--s-blue);
+}
+
+.c-brief-note {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 21px;
   color: var(--s-muted);
 }
 
@@ -322,22 +559,14 @@ textarea.c-field {
     height: 420px;
   }
 
-  .c-office {
+  .c-office,
+  .c-office-head {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .c-office-visual,
-  .c-office-name {
-    grid-column: 1;
-    grid-row: auto;
-    width: 100%;
-    margin-left: 0;
-  }
-
-  .c-office-reach,
-  .c-office-address {
+  .c-office-list > div {
+    grid-template-columns: 120px minmax(0, 1fr);
     font-size: 16px;
-    line-height: 26px;
   }
 }
 

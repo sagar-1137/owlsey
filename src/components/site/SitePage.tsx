@@ -9,12 +9,16 @@ import { FixedButtons } from "./FixedButtons";
  * footer and the bottom-right quick actions. `header="light"` is for pages
  * that open on a white hero (dark header text until the bar turns blue).
  */
-export const SitePage: React.FC<{ id: string; header?: "dark" | "light"; children: React.ReactNode }> = ({
-  id,
-  header = "dark",
-  children,
-}) => (
-  <div id={id} className="site">
+export type PageAccent = "blue" | "cyan" | "green" | "magenta" | "orange";
+
+export const SitePage: React.FC<{
+  id: string;
+  header?: "dark" | "light";
+  /** The page's colour from the logo; re-tints header bar, blue bands and buttons. */
+  accent?: PageAccent;
+  children: React.ReactNode;
+}> = ({ id, header = "dark", accent = "blue", children }) => (
+  <div id={id} className="site" data-accent={accent === "blue" ? undefined : accent}>
     <SiteMotion rootId={id} />
     <SiteHeader tone={header} />
     <main>{children}</main>

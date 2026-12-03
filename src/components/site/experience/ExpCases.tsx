@@ -15,7 +15,7 @@ export const ExpCases: React.FC = () => {
   if (!cases.length) return null;
 
   return (
-    <section className="s-band s-band--ink s-section x-cases" aria-labelledby="x-cases-title" data-m-section data-dark>
+    <section className="s-band s-band--ink s-section x-cases s-glow-tl" aria-labelledby="x-cases-title" data-m-section data-dark>
       <div className="x-cases-grid">
         <div className="x-cases-left">
           <Mask>

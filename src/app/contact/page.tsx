@@ -1,43 +1,14 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import ContactContent from "@/components/page/ContactContent";
 
-export const metadata: Metadata = {
-  title: "Start a Custom Software Project",
+export const metadata: Metadata = pageMeta({
+  title: "Start a Custom Software Project | Owlsey",
   description:
-    "Share your software requirement, product context, or current constraint with Owlsey. We will help shape the right technical route.",
-  alternates: { canonical: "https://owlsey.com/contact" },
-  keywords: [
-    "contact owlsey",
-    "software development contact",
-    "web development inquiry",
-    "custom software quote",
-    "mobile app development contact",
-  ],
-  openGraph: {
-    title: "Start a Project | Owlsey",
-    description:
-      "Bring the requirement. Owlsey will help shape the right technical route.",
-    url: "https://owlsey.com/contact",
-    siteName: "Owlsey",
-    images: [
-      {
-        url: "https://owlsey.com/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "Contact Owlsey",
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Start a Project | Owlsey",
-    description:
-      "Bring the requirement. Owlsey will help shape the right technical route.",
-    images: ["https://owlsey.com/twitter-image"],
-  },
-};
+    "Tell us what you want to build or fix. Owlsey replies within three business days; discovery is free, and you get a written scope and fixed estimate.",
+  path: "/contact",
+  keywords: ["hire software developers India", "hire a software development team", "custom software quote", "software development company contact", "app development quote"],
+});
 
 export default function ContactPage() {
   return <ContactContent />;

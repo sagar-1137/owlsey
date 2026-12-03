@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import HomeContent from "@/components/page/HomeContent";
 
 export const metadata: Metadata = {
-  title: { absolute: "Owlsey | Custom Software & Digital Solutions" },
+  title: { absolute: "Custom Software Development Company in India | Owlsey" },
   description:
-    "Owlsey builds custom web apps, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
+    "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
   alternates: { canonical: "https://owlsey.com" },
   keywords: [
     "custom software development",
+    "custom software development company India",
+    "software development company Surat",
     "web application development",
     "mobile app development",
     "full stack development",
@@ -21,9 +23,9 @@ export const metadata: Metadata = {
     "software consulting",
   ],
   openGraph: {
-    title: "Owlsey | Custom Software & Digital Solutions",
+    title: "Custom Software Development Company in India | Owlsey",
     description:
-      "Owlsey builds custom web apps, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
+      "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
     url: "https://owlsey.com",
     siteName: "Owlsey",
     images: [
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
         url: "https://owlsey.com/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Owlsey — Custom Software & Digital Solutions",
+        alt: "Owlsey — custom software development company in Surat, India",
       },
     ],
     locale: "en_US",
@@ -39,9 +41,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Owlsey | Custom Software & Digital Solutions",
+    title: "Custom Software Development Company in India | Owlsey",
     description:
-      "Owlsey builds custom web apps, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
+      "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
     images: ["https://owlsey.com/twitter-image"],
   },
 };

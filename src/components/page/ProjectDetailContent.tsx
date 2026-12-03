@@ -3,9 +3,12 @@ import Link from "next/link";
 import { PROJECT_CASES, type ProjectCase } from "@/data/projectCases";
 import { TESTIMONIALS } from "@/data/testimonials";
 import { SitePage } from "@/components/site/SitePage";
-import { Btn, Mask, Subtitle } from "@/components/site/ui";
+import { Arrow, Btn, Mask, Subtitle } from "@/components/site/ui";
 import { CaseImage, CaseMark, CaseRows, builtFor } from "@/components/site/projects/CaseRows";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
+import { getCaseDetail } from "@/data/case-details";
+import { SERVICE_PAGES } from "@/data/servicePages";
+import { BLOG_POSTS } from "@/data/blogPosts";
 
 /**
  * One case-study template every project fits, laid out like the reference
@@ -18,6 +21,12 @@ export default function ProjectDetailContent({ project }: { project: ProjectCase
   const liveUrl = project.confidential ? undefined : project.url;
   // A quote shows here only when the data ties it to this case — never for NDA work.
   const quote = project.confidential ? undefined : TESTIMONIALS.find((item) => item.project === project.slug);
+
+  const detail = getCaseDetail(project.slug);
+  // Links back to the services and articles that cite this case, so every
+  // case study sits inside the site's topic clusters (and vice versa).
+  const services = SERVICE_PAGES.filter((page) => page.projects.includes(project.slug));
+  const reading = BLOG_POSTS.filter((post) => post.projects.includes(project.slug));
 
   const facts: Array<{ label: string; value: React.ReactNode }> = [
     { label: "Type of system", value: project.label },
@@ -41,7 +50,7 @@ export default function ProjectDetailContent({ project }: { project: ProjectCase
   ];
 
   return (
-    <SitePage id="site-case" header="light">
+    <SitePage id="site-case" accent="orange" header="light">
       <section className="p-dhero" aria-labelledby="page-title">
         <div className="s-lhero-glow" aria-hidden="true" />
         <div className="p-dhero-head">
@@ -114,6 +123,73 @@ export default function ProjectDetailContent({ project }: { project: ProjectCase
           ))}
         </div>
       </section>
+
+      {detail ? (
+        <section className="s-band s-band--paper p-how" aria-labelledby="case-how" data-m-section>
+          <div className="p-how-head">
+            <p className="p-how-label">How it works</p>
+            <h2 id="case-how" className="s-h3">
+              Inside {project.title}
+            </h2>
+          </div>
+          <ol className="p-how-steps">
+            {detail.approach.map((step, index) => (
+              <li key={step.title}>
+                <span className="p-how-num">{String(index + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="p-how-decisions">
+            <h2 className="p-how-label">Choices that mattered</h2>
+            <ul>
+              {detail.decisions.map((item) => (
+                <li key={item.title}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
+
+      {services.length || reading.length ? (
+        <section className="s-band s-band--paper p-related" aria-labelledby="case-related">
+          <h2 id="case-related" className="sr-only">
+            Related services and articles
+          </h2>
+          {services.length ? (
+            <div>
+              <p className="p-how-label">Services behind this work</p>
+              <ul>
+                {services.map((page) => (
+                  <li key={page.slug}>
+                    <Link href={`/services/${page.slug}`}>
+                      {page.name} <Arrow />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+          {reading.length ? (
+            <div>
+              <p className="p-how-label">Related reading</p>
+              <ul>
+                {reading.map((post) => (
+                  <li key={post.slug}>
+                    <Link href={`/blog/${post.slug}`}>
+                      {post.title} <Arrow />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+        </section>
+      ) : null}
 
       <section className="s-band s-band--paper s-section p-cta" aria-label="Start a similar project" data-m-section>
         <div className="p-cta-inner">

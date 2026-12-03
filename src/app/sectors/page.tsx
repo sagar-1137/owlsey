@@ -1,24 +1,15 @@
 import SectorsContent from "@/components/page/SectorsContent";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-const TITLE = "Sectors We Build Software For — Owlsey";
-const DESCRIPTION = "E-commerce, fitness, HR, security, fintech, marketing and gaming: sectors where Owlsey has shipped custom software.";
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: "https://owlsey.com/sectors" },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: "https://owlsey.com/sectors",
-    siteName: "Owlsey",
-    images: [{ url: "https://owlsey.com/opengraph-image", width: 1200, height: 630, alt: TITLE }],
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["https://owlsey.com/twitter-image"] },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Industries We Build Software For | Owlsey",
+  description:
+    "Custom software for e-commerce, fitness, HR, security, fintech, marketing and gaming — every industry here has real Owlsey work behind it.",
+  path: "/sectors",
+  keywords: ["industry software development", "e-commerce software development", "HR software development", "fintech software development", "gym management software"],
+});
 
 export default function SectorsPage() {
   return <SectorsContent />;

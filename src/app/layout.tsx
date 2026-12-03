@@ -10,6 +10,7 @@ import "../styles/pages/service-detail.css";
 import "../styles/pages/projects.css";
 import "../styles/pages/experience.css";
 import "../styles/pages/contact.css";
+import "../styles/pages/blog.css";
 import { ThemeProvider } from "@/context/ThemeContext";
 import { SmoothScroll } from "@/components/common/SmoothScroll";
 import { CookieConsent } from "@/components/common/CookieConsent";
@@ -34,7 +35,7 @@ const hostGrotesk = Host_Grotesk({
 
 const SITE_URL = "https://owlsey.com";
 const SITE_NAME = "Owlsey";
-const TITLE = "Owlsey | Custom Software & Digital Solutions";
+const TITLE = "Custom Software Development Company in India | Owlsey";
 const DESCRIPTION =
   "Owlsey builds custom web apps, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.";
 
@@ -67,8 +68,11 @@ const structuredData = {
         "@type": "PostalAddress",
         addressLocality: "Surat",
         addressRegion: "Gujarat",
+        postalCode: "394107",
         addressCountry: "IN",
       },
+      hasMap: "https://maps.app.goo.gl/XAz3TWfjWeo8sXBB6",
+      geo: { "@type": "GeoCoordinates", latitude: 21.2509983, longitude: 72.8567593 },
       numberOfEmployees: { "@type": "QuantitativeValue", minValue: 7, maxValue: 8 },
       email: "hello@owlsey.com",
       areaServed: { "@type": "Place", name: "Worldwide" },
@@ -180,7 +184,7 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Owlsey — Custom Software & Digital Solutions",
+        alt: "Owlsey — custom software development company in Surat, India",
         type: "image/png",
       },
     ],
@@ -196,7 +200,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/twitter-image",
-        alt: "Owlsey — Custom Software & Digital Solutions",
+        alt: "Owlsey — custom software development company in Surat, India",
       },
     ],
   },

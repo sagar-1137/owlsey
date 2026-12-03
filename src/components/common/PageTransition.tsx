@@ -119,6 +119,17 @@ export const PageTransition: React.FC = () => {
 
       coveringRef.current = true;
       pendingHashRef.current = url.hash;
+      // The curtain sits outside the page, so it borrows the colours of the
+      // page being left: its accent and the dark base of its hero light.
+      const site = document.querySelector<HTMLElement>(".site");
+      if (site) {
+        const style = getComputedStyle(site);
+        for (const token of ["--s-blue", "--glow-base"]) {
+          const value = style.getPropertyValue(token).trim();
+          if (value) overlay.style.setProperty(token, value);
+          else overlay.style.removeProperty(token);
+        }
+      }
       overlay.dataset.active = "true";
       // Tells the next page's hero to wait for the curtain before rising.
       document.documentElement.classList.add("pt-on");

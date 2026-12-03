@@ -34,6 +34,10 @@ const PRIVACY_CLAUSES = [
       ]
     : []),
   {
+    title: "Map on the contact page",
+    body: "The contact page shows a map from OpenStreetMap. It loads only when you scroll to it, sets no cookies, and your browser fetches the map images directly from openstreetmap.org.",
+  },
+  {
     title: "Retention",
     body: "We keep information only as long as needed for the enquiry, project, support relationship, legal requirement, or operational record.",
   },

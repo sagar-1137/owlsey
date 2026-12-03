@@ -9,7 +9,7 @@ type Offer = { title: string; text: string; href?: string };
  * then dashed rows: offer title left, what it is right (with a link when the
  * offer has its own page).
  */
-export const ServiceOffers: React.FC<{ name: string; offers: Offer[] }> = ({ name, offers }) => (
+export const ServiceOffers: React.FC<{ name: string; offers: Offer[]; industry?: boolean }> = ({ name, offers, industry }) => (
   <section className="s-band s-band--paper s-section s-svoff" aria-labelledby="svoff-title" data-m-section>
     <p className="s-svlabel">
       <span className="s-plus" data-m-plus aria-hidden="true" />
@@ -18,13 +18,14 @@ export const ServiceOffers: React.FC<{ name: string; offers: Offer[] }> = ({ nam
     <div className="s-svoff-lead">
       <Mask>
         <h2 id="svoff-title" className="s-h3">
-          {name} covers a wide range of systems, and every business needs a different mix. We start from the
-          requirement, not a package.
+          {industry
+            ? `Software for ${name.toLowerCase()} businesses, shaped around how each one runs. We start from the requirement, not a package.`
+            : `${name} covers a wide range of systems, and every business needs a different mix. We start from the requirement, not a package.`}
         </h2>
       </Mask>
       <Mask kind="text">
         <p className="s-svoff-note">
-          These are the systems we most often build under this service. Each one is scoped in writing, with a fixed
+          These are the systems we most often build {industry ? "in this industry" : "under this service"}. Each one is scoped in writing, with a fixed
           estimate, before any build work begins.
         </p>
       </Mask>

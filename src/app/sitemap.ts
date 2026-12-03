@@ -2,6 +2,8 @@ import { execFileSync } from "node:child_process";
 import { MetadataRoute } from "next";
 import { PROJECT_CASES } from "@/data/projectCases";
 import { SERVICE_PAGES } from "@/data/servicePages";
+import { BLOG_POSTS } from "@/data/blogPosts";
+import { INDUSTRY_PAGES } from "@/data/industryPages";
 
 const BASE_URL = "https://owlsey.com";
 
@@ -37,6 +39,7 @@ const STATIC_ROUTES: Array<{ path: string; sources: string[] }> = [
   { path: "/contact", sources: ["src/app/contact", "src/components/page/ContactContent.tsx"] },
   { path: "/sectors", sources: ["src/app/sectors", "src/components/page/SectorsContent.tsx", "src/data/sectors.ts"] },
   { path: "/testimonials", sources: ["src/app/testimonials", "src/components/page/TestimonialsContent.tsx", "src/data/testimonials.ts"] },
+  { path: "/blog", sources: ["src/app/blog/page.tsx", "src/components/page/BlogContent.tsx", "src/data/blogPosts.ts"] },
   { path: "/faq", sources: ["src/app/faq", "src/components/page/FaqContent.tsx", "src/data/faqs.ts"] },
   { path: "/privacy", sources: ["src/app/privacy", "src/components/page/PrivacyContent.tsx"] },
   { path: "/terms", sources: ["src/app/terms", "src/components/page/TermsContent.tsx"] },
@@ -73,5 +76,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: servicesModified,
   }));
 
-  return [...staticEntries, ...serviceEntries, ...projectEntries];
+  // A post's own dates are the truth for its lastmod: editing one post must
+  // not mark every article as changed.
+  const blogEntries: MetadataRoute.Sitemap = BLOG_POSTS.map((post) => ({
+    url: `${BASE_URL}/blog/${post.slug}`,
+    lastModified: new Date(`${post.updated ?? post.published}T00:00:00Z`),
+  }));
+
+  const industriesModified = lastCommit("src/data/industries", "src/app/sectors/[slug]", "src/components/page/ServiceDetailContent.tsx");
+  const industryEntries: MetadataRoute.Sitemap = INDUSTRY_PAGES.map((page) => ({
+    url: `${BASE_URL}/sectors/${page.slug}`,
+    lastModified: industriesModified,
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...industryEntries, ...blogEntries, ...projectEntries];
 }
