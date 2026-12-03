@@ -15,6 +15,20 @@ export function generateStaticParams() {
   }));
 }
 
+/** Summary + who it was for + what was in scope, kept under ~160 characters
+    so search results show a full, specific description. Uses only fields
+    that are already public on the page (NDA work never names the client). */
+function metaDescription(project: NonNullable<ReturnType<typeof getProjectCase>>) {
+  const who = project.kind === "product" ? "An Owlsey product" : "Built by Owlsey";
+  let text = `${project.summary} ${who}.`;
+  for (const item of project.scope) {
+    const next = text.includes("Scope:") ? `${text.slice(0, -1)}, ${item.toLowerCase()}.` : `${text} Scope: ${item.toLowerCase()}.`;
+    if (next.length > 158) break;
+    text = next;
+  }
+  return text;
+}
+
 export async function generateMetadata({ params }: ProjectCasePageProps): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectCase(slug);
@@ -28,16 +42,17 @@ export async function generateMetadata({ params }: ProjectCasePageProps): Promis
   // "GymPro — Fitness SaaS | Owlsey": the label tells searchers what the
   // project is, which the bare name alone never did.
   const title = `${project.title} — ${project.label} | Owlsey`;
+  const description = metaDescription(project);
 
   return {
     title: { absolute: title },
-    description: project.summary,
+    description,
     alternates: {
       canonical: `https://owlsey.com/projects/${project.slug}`,
     },
     openGraph: {
       title,
-      description: project.summary,
+      description,
       url: `https://owlsey.com/projects/${project.slug}`,
       siteName: "Owlsey",
       images: [
@@ -54,7 +69,7 @@ export async function generateMetadata({ params }: ProjectCasePageProps): Promis
     twitter: {
       card: "summary_large_image",
       title,
-      description: project.summary,
+      description,
       images: ["https://owlsey.com/twitter-image"],
     },
   };

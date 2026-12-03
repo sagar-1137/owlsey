@@ -50,6 +50,9 @@
 - [Projects](https://owlsey.com/projects): case studies and Owlsey's own products
 - [About](https://owlsey.com/about): who Owlsey is, where it is based and how it works
 - [Process & experience](https://owlsey.com/experience): how a project runs from brief to release
+- [Sectors](https://owlsey.com/sectors): industries Owlsey has shipped software for and what it built in each
+- [Testimonials](https://owlsey.com/testimonials): what clients say about working with Owlsey
+- [FAQ](https://owlsey.com/faq): cost, process, ownership, NDAs, takeovers and support after launch
 - [Start a project](https://owlsey.com/contact): share a requirement or question
 
 ## Optional

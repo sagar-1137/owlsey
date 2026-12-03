@@ -1,0 +1,366 @@
+/* experience page — owned by that page only. Prefix: .x- */
+
+/* ---------- Stages (rows) ---------- */
+.x-stages-list {
+  margin-top: 20px;
+}
+
+.x-stage {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--s-pad);
+  padding-block: 80px;
+  border-bottom: 1px dashed var(--s-line);
+}
+
+.x-stage:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.x-stage-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.x-stage-head h2 {
+  max-width: 420px;
+}
+
+.x-stage-head .s-btn {
+  margin-top: 12px;
+}
+
+.x-stage-num {
+  font-size: 18px;
+  line-height: 27px;
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.x-stage-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 570px;
+  padding-top: 45px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--s-muted);
+}
+
+/* ---------- Voices (dark testimonial band) ---------- */
+.x-voices {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding-top: 260px;
+}
+
+.x-voices-glow {
+  position: absolute;
+  right: -10%;
+  top: -40%;
+  z-index: -1;
+  width: 75%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(16, 60, 253, 0.85), rgba(16, 60, 253, 0.3) 55%, transparent);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.x-voices-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px var(--s-pad);
+  align-items: start;
+}
+
+.x-voices-lead {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  max-width: 345px;
+  min-height: 100%;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--s-muted);
+}
+
+.x-voice {
+  flex: 0 0 100%;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+}
+
+.x-voice-mark {
+  width: 44px;
+  height: 40px;
+  flex: none;
+  margin-top: 6px;
+}
+
+.x-voice blockquote {
+  margin: 0;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.x-voice figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 40px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+.x-voice figcaption span {
+  color: var(--s-muted);
+}
+
+.x-voices-arrows {
+  justify-content: flex-end;
+  margin-top: 40px;
+}
+
+.x-round-light {
+  border-color: rgba(255, 255, 255, 0.7);
+  color: #fff;
+}
+
+.x-round-light:hover {
+  background: #fff;
+  color: var(--s-ink);
+}
+
+/* ---------- Approach ---------- */
+.x-approach-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 120px var(--s-pad);
+}
+
+.x-approach-title h2 {
+  max-width: 560px;
+}
+
+.x-approach-label .s-subtitle {
+  margin-top: 20px;
+}
+
+.x-approach-a,
+.x-approach-b {
+  max-width: 470px;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--s-muted);
+}
+
+/* ---------- Ownership (dark) ---------- */
+.x-own .s-h2 {
+  margin-bottom: 80px;
+}
+
+.x-own-intro {
+  max-width: 560px;
+  margin: 50px 0 50px calc(25% + 8px);
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--s-muted);
+}
+
+.x-own-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--s-pad);
+  padding-top: 30px;
+}
+
+.x-own-art {
+  width: 96px;
+  height: 96px;
+}
+
+.x-own-text {
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 30px;
+  color: var(--s-muted);
+}
+
+.x-own-statement {
+  max-width: 900px;
+  margin: 180px 0 40px calc(25% + 8px);
+}
+
+/* ---------- Principles (blue) ---------- */
+.x-prin .s-subtitle {
+  margin-top: 20px;
+}
+
+.x-prin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px var(--s-pad);
+  margin-top: 60px;
+}
+
+.x-prin-lead {
+  grid-column: 1;
+  max-width: 220px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--s-muted);
+}
+
+.x-prin-main {
+  grid-column: 2 / span 3;
+}
+
+.x-prin-statement {
+  max-width: 860px;
+  font-size: clamp(24px, 2.3vw, 33px);
+  line-height: 1.38;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.x-prin-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px var(--s-pad);
+  max-width: 860px;
+  margin-top: 90px;
+}
+
+.x-prin-value {
+  width: 100%;
+}
+
+/* ---------- Cases (dark slider) ---------- */
+.x-cases-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 60px var(--s-pad);
+}
+
+.x-cases-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 400px;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--s-muted);
+}
+
+.x-cases-left h2 {
+  color: #fff;
+}
+
+.x-case {
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.x-case .x-case-kv {
+  width: 100%;
+  padding-block: 20px 30px;
+  margin-bottom: 20px;
+}
+
+.x-cases-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+}
+
+/* ---------- Services ---------- */
+.x-services-head {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px var(--s-pad);
+  margin-bottom: 60px;
+}
+
+.x-services-label {
+  font-size: 14px;
+  padding-top: 14px;
+}
+
+.x-services-head h2 {
+  max-width: 460px;
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1023px) {
+  .x-stage,
+  .x-voices-grid,
+  .x-approach-grid,
+  .x-own-row,
+  .x-cases-grid,
+  .x-services-head,
+  .x-prin-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .x-stage {
+    gap: 20px;
+    padding-block: 50px;
+  }
+
+  .x-stage-body {
+    padding-top: 0;
+  }
+
+  .x-stage-head .s-btn {
+    order: 3;
+  }
+
+  .x-voices {
+    padding-top: 140px;
+  }
+
+  .x-voice {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .x-approach-grid {
+    gap: 30px;
+  }
+
+  .x-own-intro,
+  .x-own-statement {
+    margin-left: 0;
+  }
+
+  .x-own-statement {
+    margin-top: 100px;
+  }
+
+  .x-prin-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .x-prin-lead,
+  .x-prin-main {
+    grid-column: 1;
+  }
+
+  .x-prin-values {
+    margin-top: 60px;
+  }
+}

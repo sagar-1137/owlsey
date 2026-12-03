@@ -1,12 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Geist } from "next/font/google";
+import { Geist, Host_Grotesk } from "next/font/google";
 import "./globals.css";
 // Loaded after the legacy base stylesheet because this file intentionally
 // contains the final shared rail/node overrides for every structural grid.
-import "../styles/grid-system.css";
+// The new site design (home first; other pages move over one by one).
+import "../styles/site.css";
+import "../styles/pages/services.css";
+import "../styles/pages/service-detail.css";
+import "../styles/pages/projects.css";
+import "../styles/pages/experience.css";
+import "../styles/pages/contact.css";
 import { ThemeProvider } from "@/context/ThemeContext";
-import { LoaderWrapper } from "@/components/common/LoaderWrapper";
-import { CustomCursor } from "@/components/common/CustomCursor";
 import { SmoothScroll } from "@/components/common/SmoothScroll";
 import { CookieConsent } from "@/components/common/CookieConsent";
 import { AgentationDevTools } from "@/components/common/AgentationDevTools";
@@ -19,6 +23,13 @@ const geist = Geist({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-geist",
+});
+
+// Sans for the new site design: one neutral grotesk for headings and body.
+const hostGrotesk = Host_Grotesk({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-host",
 });
 
 const SITE_URL = "https://owlsey.com";
@@ -214,7 +225,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`js ${geist.variable} bg-background scroll-smooth`}
+      className={`js ${geist.variable} ${hostGrotesk.variable} bg-background scroll-smooth`}
     >
       <head>
         <script
@@ -238,8 +249,6 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <SmoothScroll />
-          <LoaderWrapper />
-          <CustomCursor />
           {children}
           <PageTransition />
           <CookieConsent />

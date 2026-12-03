@@ -2,10 +2,11 @@
 
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
-import { Flip } from "gsap/Flip";
 import { useGSAP } from "@gsap/react";
+
+/* Only what every page needs is registered here. Heavier plugins (SplitText,
+   DrawSVG, Flip) are imported and registered by the component that uses
+   them, so they stay out of the shared bundle. */
 
 let registered = false;
 let reducedMotionApplied = false;
@@ -18,7 +19,7 @@ export function prefersReducedMotion(): boolean {
 export function ensureGsap() {
   if (typeof window === "undefined") return gsap;
   if (!registered) {
-    gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin, Flip, useGSAP);
+    gsap.registerPlugin(ScrollTrigger, useGSAP);
     registered = true;
   }
   // When the user opts into reduced motion, collapse every tween to its end
@@ -31,7 +32,7 @@ export function ensureGsap() {
   return gsap;
 }
 
-export { gsap, ScrollTrigger, SplitText, DrawSVGPlugin, Flip, useGSAP };
+export { gsap, ScrollTrigger, useGSAP };
 
 export function splitToWords(el: HTMLElement) {
   const text = el.textContent ?? "";

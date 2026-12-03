@@ -1,0 +1,53 @@
+/* services page — owned by that page only. */
+
+/* Cards sit right under the intro, as on the reference sectors page. */
+.s-svc-cards {
+  margin-top: 10px;
+}
+
+/* Anchored rows land below the fixed header. */
+.s-svc-row {
+  scroll-margin-top: 110px;
+}
+
+.s-svc-row-icon {
+  width: 34px;
+  height: 34px;
+  margin-bottom: 8px;
+  stroke-width: 1.2;
+  color: var(--s-blue);
+}
+
+.s-svc-row:target .s-h4 {
+  color: var(--s-blue);
+}
+
+.s-svc-range .s-row-body .s-textlink {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+/* Phones: two compact cards per row instead of eight tall ones. */
+@media (max-width: 767px) {
+  .s-svc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .s-svc-cards .s-card {
+    min-height: 170px;
+    padding: 20px 18px 18px;
+  }
+
+  .s-svc-cards .s-card-name {
+    /* The arrow sits in the corner, not beside the name: give the name the
+       full width so "E-commerce" and "Integrations" don't break. */
+    padding-right: 0;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+
+  /* Hover-only arrow; on touch it just sat on top of the name. */
+  .s-svc-cards .s-card-arrow {
+    display: none;
+  }
+}

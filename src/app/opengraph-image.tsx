@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Owlsey | Custom Software & Digital Solutions";
+export const alt = "Owlsey — custom software development studio in Surat, India";
 export const size = {
   width: 1200,
   height: 630,
@@ -8,174 +8,75 @@ export const size = {
 export const contentType = "image/png";
 export const dynamic = "force-static";
 
+/* owlsey. wordmark for a blue surface (white letters, white eye and full
+   stop, coloured triangles) and the owl-eye "o",
+   generated from temp/logo-work/final.json. */
+const LOGO = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9Ii0yIDYgNjc5IDIxMCIgd2lkdGg9IjY3OSIgaGVpZ2h0PSIyMTAiPjx0aXRsZT5Pd2xzZXk8L3RpdGxlPjxwYXRoIGZpbGw9IiNmZmZmZmYiIGQ9Ik0wLDExMGMwLC0yNy43MTE4NyAyMS42NzcyNCwtNTAuMzYwNzQgNDksLTUxLjkxNDkxbDAsMjMuMDY4MmMtMTQuNjA2NjcsMS41MDExOSAtMjYsMTMuODQzNDIgLTI2LDI4Ljg0NjcxYzAsMTYuMDE2MjYgMTIuOTgzNzQsMjkgMjksMjljMTYuMDE2MjYsMCAyOSwtMTIuOTgzNzQgMjksLTI5YzAsLTE1LjAwMzI5IC0xMS4zOTMzMywtMjcuMzQ1NTIgLTI2LC0yOC44NDY3MXYtMjMuMDY4MmMyNy4zMjI3NiwxLjU1NDE3IDQ5LDI0LjIwMzA0IDQ5LDUxLjkxNDkxYzAsMjguNzE4ODEgLTIzLjI4MTE5LDUyIC01Miw1MmMtMjguNzE4ODEsMCAtNTIsLTIzLjI4MTE5IC01MiwtNTJ6TTExNiwxMTUuODJ2LTQuOGwyMiwwdjQuOGMwLDEzLjM1NDI1IDEwLjgyNTc1LDI0LjE4IDI0LjE4LDI0LjE4YzEzLjM1NDI1LDAgMjQuMTgsLTEwLjgyNTc1IDI0LjE4LC0yNC4xOHYtNTUuODJsMjIsMjJ2MzMuODJjMCwxMy4zNTQyNSAxMC44MjU3NSwyNC4xOCAyNC4xOCwyNC4xOGMxMy4zNTQyNSwwIDI0LjE4LC0xMC44MjU3NSAyNC4xOCwtMjQuMTh2LTQuOGwyMiwwdjQuOGMwLDI1LjUwNDUxIC0yMC42NzU0OSw0Ni4xOCAtNDYuMTgsNDYuMThjLTE0LjA5MTg2LDAgLTI2LjcwOTUsLTYuMzExODggLTM1LjE4LC0xNi4yNjI3Yy04LjQ3MDUsOS45NTA4MyAtMjEuMDg4MTQsMTYuMjYyNyAtMzUuMTgsMTYuMjYyN2MtMjUuNTA0NTEsMCAtNDYuMTgsLTIwLjY3NTQ5IC00Ni4xOCwtNDYuMTh6TTI1Ni43MiwxMDUuMDJ2LTQ1LjAyaDIydjQ1LjAyek0xMTYsMTA1LjAydi00NS4wMmgyMnY0NS4wMnpNMjkyLjcyLDE2MHYtMTUwbDIyLDIydjEyOHpNMzI3LjcyLDkwLjVjMCwtMTYuODQ0NjggMTMuNjU1MzIsLTMwLjUgMzAuNSwtMzAuNWMzLjQxNTk4LDAgNi43MDA4MSwwLjU2MTU3IDkuNzY3MTgsMS41OTc0NGwtMC4wMDI2NSwwLjAwNzg1bC0yLjQwMzA3LDI0LjY0MjI5Yy0xLjQ3MDAzLC0yLjUzOTMyIC00LjIxNjI1LC00LjI0NzU4IC03LjM2MTQ1LC00LjI0NzU4Yy00LjY5NDQyLDAgLTguNSwzLjgwNTU4IC04LjUsOC41YzAsMy42MzgzNyAyLjI4NTk3LDYuNzQyODIgNS41LDcuOTU1NDV2MjIuMzk4ODhjLTE1LjQzNjU5LC0xLjUwNzA3IC0yNy41LC0xNC41MjE5MiAtMjcuNSwtMzAuMzU0MzN6TTM2MS4yMiw5OS4xNDU2N2MxNS40MzY1OSwxLjUwNzA3IDI3LjUsMTQuNTIxOTIgMjcuNSwzMC4zNTQzM2MwLDE2Ljg0NDY4IC0xMy42NTUzMiwzMC41IC0zMC41LDMwLjVjLTExLjI4ODI2LDAgLTIxLjE0NDIyLC02LjEzMjM5IC0yNi40MTgxNywtMTUuMjQ3NDZsMTkuMDU1NzMsLTExLjAwMTgzYzEuNDY5NzksMi41NDAyNyA0LjIxNjUzLDQuMjQ5MjkgNy4zNjI0NCw0LjI0OTI5YzQuNjk0NDIsMCA4LjUsLTMuODA1NTggOC41LC04LjVjMCwtMy42MzgzNyAtMi4yODU5NywtNi43NDI4MiAtNS41LC03Ljk1NTQ1ek00MDAuNzIsMTEwYzAsLTI4LjcxODgxIDIzLjI4MTE5LC01MiA1MiwtNTJjMjguNzE4ODEsMCA1MiwyMy4yODExOSA1Miw1MmMwLDMuNzA3OTkgLTAuMzg4MTEsNy4zMjUzMyAtMS4xMjU5MSwxMC44MTM2MmMtMC4wMTMxNSwwLjA2MjE3IC0wLjAyNjQxLDAuMTI0MjkgLTAuMDM5NzgsMC4xODYzOGgtNzAuODM0MzFsMTkuOCwtMjBoMjcuNzc2MzRjLTMuNzg2NzYsLTExLjYxMDQxIC0xNC43MDE4MSwtMjAgLTI3LjU3NjM0LC0yMGMtMTYuMDE2MjYsMCAtMjksMTIuOTgzNzQgLTI5LDI5YzAsMTYuMDE2MjYgMTIuOTgzNzQsMjkgMjksMjljNi4wMDc4NSwwIDExLjU4OSwtMS44MjY5MSAxNi4yMTgyMywtNC45NTU0OGwxMi44NjI3MywxOS4wNjk3OWMtOC4zMDA2OCw1LjYwOTg3IC0xOC4zMDgyNyw4Ljg4NTcgLTI5LjA4MDk3LDguODg1N2MtMjguNzE4ODEsMCAtNTIsLTIzLjI4MTE5IC01MiwtNTJ6TTUyMC43MiwxMDUuMDJ2LTQ1LjAyaDIydjQ1LjAyek01NDIuODU4ODYsMTExLjAyYzEuNTEyMzMsMTYuMjU1MzEgMTUuMTkwNzMsMjguOTggMzEuODQxMTQsMjguOThjMTYuNjUwNDEsMCAzMC4zMjg4MSwtMTIuNzI0NjkgMzEuODQxMTQsLTI4Ljk4bDIyLjEzODg2LDB2NDljMCwyOS44MTIzMyAtMjQuMTY3NjcsNTMuOTggLTUzLjk4LDUzLjk4Yy0yOS44MTIzMywwIC01My45OCwtMjQuMTY3NjcgLTUzLjk4LC01My45OGgyMmMwLDE3LjY2MjA3IDE0LjMxNzkzLDMxLjk4IDMxLjk4LDMxLjk4YzE3LjY2MjA3LDAgMzEuOTgsLTE0LjMxNzkzIDMxLjk4LC0zMS45OHYtOC41MDg1N2MtOC45NTA4OCw2LjU5Mjc3IC0yMC4wMTA0OCwxMC40ODg1NyAtMzEuOTgsMTAuNDg4NTdjLTI4LjgwNTY2LDAgLTUyLjM0MTQyLC0yMi41NjMwOCAtNTMuODk4MDQsLTUwLjk4ek02MDYuNjgsMTA1LjAydi00NS4wMmwyMiwyMnYyMy4wMnoiLz48cGF0aCBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01Miw4OGMxMi4xNTAyNiwwIDIyLDkuODQ5NzQgMjIsMjJoLTIyeiIvPjxwYXRoIGZpbGw9IiMwMGNhZmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE4Ni4zNiw2MGgyMnYyMnoiLz48cGF0aCBmaWxsPSIjMDBlYTZlIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0yOTIuNzIsMTBoMjJ2MjJ6Ii8+PHBhdGggZmlsbD0iI2ZkYjUwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMzY3Ljk4NzE4LDYxLjU5NzQ0YzcuMDY2NTgsMi4zODcxOSAxMi45NzMwMSw3LjI5MzMgMTYuNjUwOTksMTMuNjUwMDJsLTE5LjA1NTczLDExLjAwMTgzYy0wLjAwMDMzLC0wLjAwMDU3IC0wLjAwMDY2LC0wLjAwMTE0IC0wLjAwMDk5LC0wLjAwMTcxbDIuNDAzMDcsLTI0LjY0MjI5eiIvPjxwYXRoIGZpbGw9IiNmZDJkMDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTQzMi43MiwxMDFoMTkuOGwtMTkuOCwyMHoiLz48cGF0aCBmaWxsPSIjZmMwMGI4IiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik02MDYuNjgsNjBoMjJ2MjJ6Ii8+PHBhdGggZmlsbD0iI2ZmZmZmZiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNjM4LjY4LDE0MS45NmMwLC05Ljk2MzIyIDguMDc2NzgsLTE4LjA0IDE4LjA0LC0xOC4wNGM5Ljk2MzIyLDAgMTguMDQsOC4wNzY3OCAxOC4wNCwxOC4wNGMwLDkuOTYzMjIgLTguMDc2NzgsMTguMDQgLTE4LjA0LDE4LjA0Yy05Ljk2MzIyLDAgLTE4LjA0LC04LjA3Njc4IC0xOC4wNCwtMTguMDR6TTY2My4wMzQsMTMxLjMxNjRjLTIuMzkxMTcsMCAtNC4zMjk2LDEuOTM4NDMgLTQuMzI5Niw0LjMyOTZjMCwyLjM5MTE3IDEuOTM4NDMsNC4zMjk2IDQuMzI5Niw0LjMyOTZjMi4zOTExNywwIDQuMzI5NiwtMS45Mzg0MyA0LjMyOTYsLTQuMzI5NmMwLC0yLjM5MTE3IC0xLjkzODQzLC00LjMyOTYgLTQuMzI5NiwtNC4zMjk2eiIvPjwvc3ZnPg==";
+const O_PATH = "M0,110c0,-27.71187 21.67724,-50.36074 49,-51.91491l0,23.0682c-14.60667,1.50119 -26,13.84342 -26,28.84671c0,16.01626 12.98374,29 29,29c16.01626,0 29,-12.98374 29,-29c0,-15.00329 -11.39333,-27.34552 -26,-28.84671v-23.0682c27.32276,1.55417 49,24.20304 49,51.91491c0,28.71881 -23.28119,52 -52,52c-28.71881,0 -52,-23.28119 -52,-52z";
+
+const FACTS = ["Surat, India", "Building since 2020", "28+ projects delivered", "Code & IP are yours"];
+
+/** Share card in the site's own look: brand blue, the wordmark, the home
+    page H1 and confirmed facts only. */
 export default async function Image() {
   return new ImageResponse(
     (
       <div
         style={{
-          height: "100%",
           width: "100%",
+          height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
           justifyContent: "space-between",
-          backgroundColor: "#020108",
-          backgroundImage: "radial-gradient(circle at 90% 10%, rgba(93, 69, 255, 0.18) 0%, transparent 60%), radial-gradient(circle at 10% 90%, rgba(0, 210, 255, 0.12) 0%, transparent 50%)",
-          padding: "80px",
-          color: "#ffffff",
+          padding: "72px 80px",
           position: "relative",
+          overflow: "hidden",
+          background: "#103cfd",
+          backgroundImage: "radial-gradient(circle at 85% 15%, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 55%)",
+          color: "#ffffff",
           fontFamily: "sans-serif",
         }}
       >
-        {/* Glowing top neon border */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "8px",
-            background: "linear-gradient(90deg, #5d45ff 0%, #7c66ff 50%, #00d2ff 100%)",
-          }}
-        />
-
-        {/* Header: Logo and Wordmark */}
-        <div style={{ display: "flex", alignItems: "center", gap: "20px" }}>
-          {/* SVG owl mark (owl-01) in brand purple-blue */}
-          <svg width="44" height="39" viewBox="372 328 316 280" fill="none">
-            <path
-              d="M649.8,383.25c-19.68-24.49-47.27-41.89-77.68-48.99-10.48-2.44-21.29-3.68-32.13-3.68-1.01,0-2.02,0-3.02.03-36.96.77-71.59,15.77-97.51,42.2-25.95,26.47-40.24,61.47-40.24,98.54,0,33.63,12.05,66.19,33.93,91.67,19.86,23.13,46.66,39.19,76.16,45.75,2.64.59,5.31,1.1,7.99,1.54,3.71.6,7.48,1.06,11.28,1.36,2.76.22,5.54.36,8.32.43h.07c1.01.02,2.01.03,3.02.03.3,0,.82,0,1.46,0,1.18,0,2.83,0,4.54,0v-15.76h.02v-2.29h.02l.04-49.73c.02-16.99,6.89-32.79,18.24-45.04,2.76-2.7,5.65-5.04,8.67-7.14,4.38-3.04,9.07-5.56,14.07-7.9,4.42-2.05,8.15-4.99,11.61-8.79.04-.05.12-.05.16,0,19.38,20.66,20.74,51.63,9.63,76.86-2.49,5.64-5.32,10.99-8.51,16.07-3.81,6.08-8.14,11.78-13.03,17.13-.02.02-.04.05-.06.07-3.73,4.23-7.24,7.61-10.45,10.31-.74.63-1.47,1.22-2.19,1.78-3.86,3.03-8.16,5.46-12.74,7.24l-4.59,1.79c.94.2,1.89.35,2.84.49,1,.13,1.99.23,3,.3,9.52.63,19.23-1.71,27.02-4.44.08-.03.16-.06.24-.08,8.25-2.94,14.31-6.31,15.63-7.07.04-.02.08-.05.12-.07.04-.02.07-.03.1-.05.04-.02.06-.03.06-.03,16.84-8.94,31.87-21.28,43.93-36.29,19.97-24.86,30.97-56.16,30.97-88.12s-11-63.25-30.97-88.11ZM536.78,603.55c-6.1-.14-12.2-.71-18.11-1.67-1.71-.27-3.4-.59-5.09-.93-.02,0-.03,0-.05-.02-9.3-7.64-17.72-16.22-25.2-25.77-16.5-21.04-25.93-48.9-17.93-75.13,2.87-9.44,7.43-17.87,14.46-25.05.04-.04.12-.04.16,0,7.98,8.85,13.1,9.16,22.63,15.21,18.06,10.35,29.15,33.14,29.17,53.49l.08,59.76c0,.07-.05.11-.11.11ZM595.62,463.93c-3.22,6.35-9.14,10.65-15.58,13.56-2.44,1.1-4.79,2.32-7.05,3.63-14.6,8.5-25.54,21.44-31.26,37.68-.03.09-.16.08-.19,0-1.41-3.78-2.95-7.23-4.63-10.41-7.99-15.1-19.26-23.97-35.67-32.15-17.88-8.97-19.53-30.9-9.28-45.45.03-.05.1-.06.15-.02l12.04,9.24s.05.08.02.13c-4.01,6.96-2.69,15.36,2.87,20.49,5.99,5.53,14.41,5.88,21.67.91.05-.03.12-.02.15.02l8.04,12.29,4.98,7.61c.04.06.13.06.17,0l13.34-20.03s.09-.06.14-.02c5.54,4.06,11.99,4.76,17.45,2.17,1.2-.58,2.37-1.31,3.45-2.2,6.11-5.03,7.74-13.47,3.88-21.19-.02-.05,0-.1.03-.13l11.93-9.17s.12-.02.15.02c6.86,9.54,8.62,22.35,3.2,33.02ZM511.05,444.86c.03-.06.12-.07.16-.03l11.71,10.28s.05.12,0,.16c-3.02,2.77-7.32,1.99-9.96-.08-3.06-2.41-4.06-6.32-1.92-10.32ZM561.46,455.14l11.51-9.86.42-.36c1.85,2.73,1.37,5.98-.42,8.46-.36.5-.78.97-1.24,1.4-2.52,2.34-6.39,3.26-10.26.53-.05-.04-.06-.12,0-.16ZM588.36,422.23c-5.32,4.54-10.38,8.25-15.39,11.95-6.03,4.46-11.99,8.9-18.21,14.8-4.99,4.72-8.71,10.21-12.79,16.01-.05.06-.14.06-.17,0-1.56-2.55-3.19-5-4.91-7.35-3.86-5.24-8.2-9.93-13.42-13.9l-19.07-14.54c-10.82-8.25-19.66-15.34-19.96-30.81,0-.09.12-.14.18-.08,7.42,6.98,14.35,13.16,22.55,18.63.04.02.1.02.13-.02,2.93-2.88,5.84-5.05,9.94-6.25,6.43-1.86,13.02-2.99,19.65-3.37,9.86-.59,19.8.47,29.39,3.14,2.5.7,4.66,1.68,6.69,2.94,1.52.95,2.96,2.04,4.4,3.3.04.03.09.03.13,0,8.05-5.62,15.35-11.37,22.1-18.46.07-.07.18-.02.18.07.06,9.49-4.37,17.91-11.43,23.94ZM643.13,554.11c-13.55,16.85-31.09,30.14-50.73,38.65,1.1-1.1,2.06-2.13,2.86-3.02.02-.03.04-.05.06-.07.82-.96,1.63-1.91,2.43-2.87.08-.1.16-.21.25-.31.87-1.05,1.72-2.11,2.55-3.18.7-.89,1.38-1.79,2.05-2.69,3.73-5.03,7.1-10.33,10.05-16.01,8.69-16.18,13.14-33.7,11.73-51.99-1.52-17-8.02-32.55-20.04-44.9-.02-.02-.03-.07-.02-.11,6.2-14.41,3.86-30.41-5.04-43.37-.02-.03-.02-.08,0-.12,6.06-6.76,9.06-14.91,9.76-23.88.34-7.71-.49-14.91-2.9-22.7-.02-.07-.12-.1-.17-.04l-8.4,9.29c-5.99,6.63-12.13,12.82-19.29,18.4-.03.02-.07.02-.11,0-1.66-.8-3.4-1.52-5.2-2.2-10.67-3.97-23.55-5.69-36.08-5.06-11.09.57-21.92,2.99-30.7,7.34-.04.02-.08.02-.12,0-6.26-4.8-11.95-10.1-17.17-15.98l-10.42-11.7c-.05-.06-.15-.04-.17.04-2.4,7.41-3.43,14.65-2.96,22.07.63,9.17,3.67,17.43,9.72,24.49.03.04.03.09,0,.12-8.77,12.49-11.18,28.54-5.44,42.72,0,.03,0,.08-.02.11-21.35,20.65-25.92,52.1-16.89,79.46,6.88,20.44,16.86,33.91,30.79,48.34.08.07,0,.21-.11.17-20.64-7.77-39.2-20.69-53.78-37.68-20.55-23.92-31.86-54.5-31.86-86.09,0-34.82,13.43-67.69,37.8-92.55,24.35-24.83,56.87-38.91,91.6-39.63.94-.02,1.87-.03,2.82-.03,10.19,0,20.33,1.16,30.18,3.46,28.56,6.67,54.47,23,72.95,46.01,19.03,23.69,29.08,52.3,29.08,82.74s-10.05,59.07-29.08,82.75Z"
-              fill="url(#og-brand-grad)"
-            />
-            <linearGradient id="og-brand-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#5d45ff" />
-              <stop offset="100%" stop-color="#00d2ff" />
-            </linearGradient>
-          </svg>
-          <span
-            style={{
-              fontSize: "28px",
-              fontWeight: 800,
-              letterSpacing: "0.2em",
-              color: "#ffffff",
-            }}
-          >
-            OWLSEY
-          </span>
-        </div>
-
-        {/* Content: Main Slogan and Subtitle */}
-        <div style={{ display: "flex", flexDirection: "column", gap: "24px", maxWidth: "850px", zIndex: 2 }}>
-          <h1
-            style={{
-              fontSize: "56px",
-              fontWeight: 900,
-              letterSpacing: "-0.02em",
-              lineHeight: 1.1,
-              margin: 0,
-              background: "linear-gradient(90deg, #ffffff 0%, #d8b4fe 40%, #818cf8 100%)",
-              color: "#ffffff",
-            }}
-          >
-            Custom Software. Engineered for Scale.
-          </h1>
-          <p
-            style={{
-              fontSize: "22px",
-              lineHeight: 1.5,
-              color: "#94a3b8",
-              margin: 0,
-            }}
-          >
-            We design, build, and deploy robust web applications, bespoke tools, and scalable internal systems tailored precisely to your business objectives.
-          </p>
-        </div>
-
-        {/* Footer info: Domain & Capability badges */}
-        <div
-          style={{
-            display: "flex",
-            width: "100%",
-            justifyContent: "space-between",
-            alignItems: "center",
-            borderTop: "1px solid rgba(255, 255, 255, 0.08)",
-            paddingTop: "32px",
-            zIndex: 2,
-          }}
+        {/* Large owl-eye "o", cropped by the right edge. */}
+        <svg
+          width="560"
+          height="560"
+          viewBox="-2 56 108 108"
+          style={{ position: "absolute", right: "-150px", bottom: "-120px", opacity: 0.12 }}
         >
-          <span style={{ fontSize: "18px", color: "#64748b", fontWeight: 600, letterSpacing: "0.05em" }}>
-            owlsey.com
-          </span>
-          <div style={{ display: "flex", gap: "16px" }}>
-            <span
-              style={{
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.15em",
-                color: "#00d2ff",
-                border: "1px solid rgba(0, 210, 255, 0.2)",
-                padding: "6px 16px",
-                borderRadius: "999px",
-                backgroundColor: "rgba(0, 210, 255, 0.03)",
-              }}
-            >
-              SCALABLE
-            </span>
-            <span
-              style={{
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.15em",
-                color: "#7c66ff",
-                border: "1px solid rgba(124, 102, 255, 0.2)",
-                padding: "6px 16px",
-                borderRadius: "999px",
-                backgroundColor: "rgba(124, 102, 255, 0.03)",
-              }}
-            >
-              RELIABLE
-            </span>
-            <span
-              style={{
-                fontSize: "12px",
-                fontWeight: 700,
-                letterSpacing: "0.15em",
-                color: "#ec4899",
-                border: "1px solid rgba(236, 72, 153, 0.2)",
-                padding: "6px 16px",
-                borderRadius: "999px",
-                backgroundColor: "rgba(236, 72, 153, 0.03)",
-              }}
-            >
-              PERFORMANCE
-            </span>
+          <path d={O_PATH} fill="#ffffff" />
+        </svg>
+
+        <img src={LOGO} width={290} height={90} alt="" />
+
+        <div style={{ display: "flex", flexDirection: "column", gap: "28px", maxWidth: "860px" }}>
+          <div style={{ display: "flex", fontSize: "76px", fontWeight: 600, lineHeight: 1.05, letterSpacing: "-0.03em" }}>
+            Custom Software Development Studio
+          </div>
+          <div style={{ display: "flex", fontSize: "28px", lineHeight: 1.4, color: "rgba(255,255,255,0.86)" }}>
+            Web apps, mobile apps and internal tools for growing businesses — with a free discovery and a fixed estimate.
           </div>
         </div>
 
-        {/* Large watermark Owl emblem in the background (Faded & offset) */}
         <div
           style={{
-            position: "absolute",
-            right: "-100px",
-            bottom: "-40px",
-            width: "600px",
-            height: "600px",
             display: "flex",
-            opacity: 0.03,
-            pointerEvents: "none",
+            justifyContent: "space-between",
+            alignItems: "center",
+            paddingTop: "28px",
+            borderTop: "1px dashed rgba(255,255,255,0.45)",
+            fontSize: "22px",
           }}
         >
-          <svg width="600" height="530" viewBox="372 328 316 280" fill="none">
-            <path
-              d="M649.8,383.25c-19.68-24.49-47.27-41.89-77.68-48.99-10.48-2.44-21.29-3.68-32.13-3.68-1.01,0-2.02,0-3.02.03-36.96.77-71.59,15.77-97.51,42.2-25.95,26.47-40.24,61.47-40.24,98.54,0,33.63,12.05,66.19,33.93,91.67,19.86,23.13,46.66,39.19,76.16,45.75,2.64.59,5.31,1.1,7.99,1.54,3.71.6,7.48,1.06,11.28,1.36,2.76.22,5.54.36,8.32.43h.07c1.01.02,2.01.03,3.02.03.3,0,.82,0,1.46,0,1.18,0,2.83,0,4.54,0v-15.76h.02v-2.29h.02l.04-49.73c.02-16.99,6.89-32.79,18.24-45.04,2.76-2.7,5.65-5.04,8.67-7.14,4.38-3.04,9.07-5.56,14.07-7.9,4.42-2.05,8.15-4.99,11.61-8.79.04-.05.12-.05.16,0,19.38,20.66,20.74,51.63,9.63,76.86-2.49,5.64-5.32,10.99-8.51,16.07-3.81,6.08-8.14,11.78-13.03,17.13-.02.02-.04.05-.06.07-3.73,4.23-7.24,7.61-10.45,10.31-.74.63-1.47,1.22-2.19,1.78-3.86,3.03-8.16,5.46-12.74,7.24l-4.59,1.79c.94.2,1.89.35,2.84.49,1,.13,1.99.23,3,.3,9.52.63,19.23-1.71,27.02-4.44.08-.03.16-.06.24-.08,8.25-2.94,14.31-6.31,15.63-7.07.04-.02.08-.05.12-.07.04-.02.07-.03.1-.05.04-.02.06-.03.06-.03,16.84-8.94,31.87-21.28,43.93-36.29,19.97-24.86,30.97-56.16,30.97-88.12s-11-63.25-30.97-88.11ZM536.78,603.55c-6.1-.14-12.2-.71-18.11-1.67-1.71-.27-3.4-.59-5.09-.93-.02,0-.03,0-.05-.02-9.3-7.64-17.72-16.22-25.2-25.77-16.5-21.04-25.93-48.9-17.93-75.13,2.87-9.44,7.43-17.87,14.46-25.05.04-.04.12-.04.16,0,7.98,8.85,13.1,9.16,22.63,15.21,18.06,10.35,29.15,33.14,29.17,53.49l.08,59.76c0,.07-.05.11-.11.11ZM595.62,463.93c-3.22,6.35-9.14,10.65-15.58,13.56-2.44,1.1-4.79,2.32-7.05,3.63-14.6,8.5-25.54,21.44-31.26,37.68-.03.09-.16.08-.19,0-1.41-3.78-2.95-7.23-4.63-10.41-7.99-15.1-19.26-23.97-35.67-32.15-17.88-8.97-19.53-30.9-9.28-45.45.03-.05.1-.06.15-.02l12.04,9.24s.05.08.02.13c-4.01,6.96-2.69,15.36,2.87,20.49,5.99,5.53,14.41,5.88,21.67.91.05-.03.12-.02.15.02l8.04,12.29,4.98,7.61c.04.06.13.06.17,0l13.34-20.03s.09-.06.14-.02c5.54,4.06,11.99,4.76,17.45,2.17,1.2-.58,2.37-1.31,3.45-2.2,6.11-5.03,7.74-13.47,3.88-21.19-.02-.05,0-.1.03-.13l11.93-9.17s.12-.02.15.02c6.86,9.54,8.62,22.35,3.2,33.02ZM511.05,444.86c.03-.06.12-.07.16-.03l11.71,10.28s.05.12,0,.16c-3.02,2.77-7.32,1.99-9.96-.08-3.06-2.41-4.06-6.32-1.92-10.32ZM561.46,455.14l11.51-9.86.42-.36c1.85,2.73,1.37,5.98-.42,8.46-.36.5-.78.97-1.24,1.4-2.52,2.34-6.39,3.26-10.26.53-.05-.04-.06-.12,0-.16ZM588.36,422.23c-5.32,4.54-10.38,8.25-15.39,11.95-6.03,4.46-11.99,8.9-18.21,14.8-4.99,4.72-8.71,10.21-12.79,16.01-.05.06-.14.06-.17,0-1.56-2.55-3.19-5-4.91-7.35-3.86-5.24-8.2-9.93-13.42-13.9l-19.07-14.54c-10.82-8.25-19.66-15.34-19.96-30.81,0-.09.12-.14.18-.08,7.42,6.98,14.35,13.16,22.55,18.63.04.02.1.02.13-.02,2.93-2.88,5.84-5.05,9.94-6.25,6.43-1.86,13.02-2.99,19.65-3.37,9.86-.59,19.8.47,29.39,3.14,2.5.7,4.66,1.68,6.69,2.94,1.52.95,2.96,2.04,4.4,3.3.04.03.09.03.13,0,8.05-5.62,15.35-11.37,22.1-18.46.07-.07.18-.02.18.07.06,9.49-4.37,17.91-11.43,23.94ZM643.13,554.11c-13.55,16.85-31.09,30.14-50.73,38.65,1.1-1.1,2.06-2.13,2.86-3.02.02-.03.04-.05.06-.07.82-.96,1.63-1.91,2.43-2.87.08-.1.16-.21.25-.31.87-1.05,1.72-2.11,2.55-3.18.7-.89,1.38-1.79,2.05-2.69,3.73-5.03,7.1-10.33,10.05-16.01,8.69-16.18,13.14-33.7,11.73-51.99-1.52-17-8.02-32.55-20.04-44.9-.02-.02-.03-.07-.02-.11,6.2-14.41,3.86-30.41-5.04-43.37-.02-.03-.02-.08,0-.12,6.06-6.76,9.06-14.91,9.76-23.88.34-7.71-.49-14.91-2.9-22.7-.02-.07-.12-.1-.17-.04l-8.4,9.29c-5.99,6.63-12.13,12.82-19.29,18.4-.03.02-.07.02-.11,0-1.66-.8-3.4-1.52-5.2-2.2-10.67-3.97-23.55-5.69-36.08-5.06-11.09.57-21.92,2.99-30.7,7.34-.04.02-.08.02-.12,0-6.26-4.8-11.95-10.1-17.17-15.98l-10.42-11.7c-.05-.06-.15-.04-.17.04-2.4,7.41-3.43,14.65-2.96,22.07.63,9.17,3.67,17.43,9.72,24.49.03.04.03.09,0,.12-8.77,12.49-11.18,28.54-5.44,42.72,0,.03,0,.08-.02.11-21.35,20.65-25.92,52.1-16.89,79.46,6.88,20.44,16.86,33.91,30.79,48.34.08.07,0,.21-.11.17-20.64-7.77-39.2-20.69-53.78-37.68-20.55-23.92-31.86-54.5-31.86-86.09,0-34.82,13.43-67.69,37.8-92.55,24.35-24.83,56.87-38.91,91.6-39.63.94-.02,1.87-.03,2.82-.03,10.19,0,20.33,1.16,30.18,3.46,28.56,6.67,54.47,23,72.95,46.01,19.03,23.69,29.08,52.3,29.08,82.74s-10.05,59.07-29.08,82.75Z"
-              fill="#ffffff"
-            />
-          </svg>
+          <div style={{ display: "flex", gap: "28px", color: "rgba(255,255,255,0.86)" }}>
+            {FACTS.map((fact) => (
+              <span key={fact}>{fact}</span>
+            ))}
+          </div>
+          <span style={{ fontWeight: 600 }}>owlsey.com</span>
         </div>
       </div>
     ),
-    {
-      ...size,
-    }
+    { ...size },
   );
 }

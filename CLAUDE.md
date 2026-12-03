@@ -1,63 +1,78 @@
 # Owlsey — project rules
 
 Marketing site for Owlsey, a custom software studio. Next.js (App Router, static
-export to Cloudflare Pages), Tailwind v4, GSAP + Lenis. Dark "engineering
-blueprint" design: a measured grid of cells, condensed display type, one indigo
-accent.
+export to Cloudflare Pages), Tailwind v4, GSAP (ScrollTrigger) + Lenis. Clean
+editorial design: full-width bands in three tones (white paper, near-black ink,
+brand blue), Host Grotesk type, dashed hairlines, one electric-blue accent.
 
-## Background decoration (motifs)
+## Where things live
 
-Decoration is a system, not sprinkling. Every motif has a meaning and a fixed
-place, so the page reads as designed rather than random.
+- Design styles: `src/styles/site.css` (shared, `s-*` classes) plus
+  `src/styles/pages/*.css` for page-specific parts. `src/app/globals.css` only
+  holds fonts, base resets and the few legacy tokens still referenced — don't
+  grow it.
+- Components: `src/components/site/*` (header, footer, motion, sections,
+  per-page folders) and `src/components/common/*` (logo, page transition,
+  smooth scroll, analytics, cookie consent).
+- Tokens: `--s-blue #103cfd`, `--s-ink #0f1112`, `--s-ink-2`, `--s-paper`,
+  `--s-muted`, `--s-line`, `--s-pad`, `--s-section`. Use them, not new hex values.
 
-1. **One motif per section, at most.** Put it in an *empty* cell — a heading,
-   lead or CTA cell — anchored to a corner. Never behind body text, form fields
-   or anything the reader must read.
-2. **Each motif means one thing.** Use the matching motif; don't pick by taste.
+## Bands and colour
 
-   | Motif | Meaning | Use in |
-   |---|---|---|
-   | `pattern--dots` | data / proof | proof strip, stack, numbers |
-   | `pattern--cross` | action | CTA cells ("Start a project", "Ask us", closing CTA) |
-   | `pattern--ticks` | process / steps | process, engagement models, case-study story |
-   | `pattern--weave` | build / system | own products, case-study hero |
-   | `pattern--zigzag` | opening statement | home hero only |
-   | Large faint line icon | category | cards that represent a category (industries, projects) |
-   | Large faint quote mark | client words | testimonial cards |
+- Every section is a band: `s-band s-band--paper | --ink | --blue`. The tone
+  re-points `--s-text`, `--s-muted` and `--s-line`; restyle through those.
+- Dark bands (ink, blue) also carry `data-dark` so the fixed header switches to
+  its light-on-dark state.
+- Blue is the accent and the one "loud" band per page at most (hero or CTA).
+  Never put blue text on a blue band; the logo's blue eye uses `--logo-eye`
+  (set it to `#fff` on blue/ink surfaces).
 
-3. **Paper (light) sections use the same motifs** re-inked by `.theme-paper`
-   tokens — never a separate light-only decoration.
-4. **CSS/SVG only.** No raster images for decoration; motifs must cost nothing
-   to load and render the same on every visit (no randomness).
-5. **Quiet by default.** Motif ink stays in the 0.10–0.35 alpha range and fades
-   out from its corner. If it is the first thing you notice, it is too loud.
-   Adjust `--pattern-ink`, not `opacity`.
-6. **Don't add to busy sections.** Hero, pinned chapters and anything with a
-   screenshot or illustration already carry enough; leave them alone.
-7. Decorative elements are `aria-hidden="true"` and `pointer-events: none`.
+## Logo
 
-Pattern classes live in `src/app/globals.css` (`.pattern`, `.pattern--*`,
-placement `.pattern--tr|tl|br|bl`, size `.pattern--lg`).
-
-## Grid and theme
-
-- Sections are `modular-grid … technical-grid-host` with a
-  `<TechnicalGrid className="section-technical-grid" />` first child. The grid
-  is **measured** from the real cells, so rails and nodes always land on cell
-  edges — don't hand-place lines.
-- Grid colours come from tokens (`--grid-rail`, `--grid-node-border`, …) in
-  `src/styles/grid-system.css`; restyle via tokens, not per-section overrides.
-- Light sections: add `.theme-paper` to the section. It re-points the text,
-  line, accent and grid tokens. Light is used at deliberate reading moments
-  (engagement models, testimonials, FAQ) — not everywhere.
+- `src/components/common/OwlseyLogo.tsx` is **generated** by
+  `temp/logo-work/adopt.py` from `temp/logo-work/final.json` (also writes
+  `public/logos/owlsey-logo*.svg` and `public/icons/favicon.svg`). Change the
+  source and re-run; don't hand-edit the SVG paths.
+- Letters use `currentColor`; the triangles keep their fixed spectrum colours;
+  the eye and full stop use `var(--logo-eye, #103cfd)`.
+- The share image (`src/app/opengraph-image.tsx`, re-exported for Twitter)
+  embeds the white-eye variant as a data URI — regenerate it if the logo changes.
 
 ## Motion
 
-- A section that runs its own scroll timeline sets `data-motion-own` so the
-  generic `MotionLayer` leaves it alone (otherwise its SplitText/parallax fight
-  the timeline).
-- Pinned/scrubbed effects are desktop + fine pointer only, and respect
-  `prefers-reduced-motion`.
+- `SiteMotion` drives page motion through attributes: `data-m-section` (a
+  section that reveals), `data-m-hero` / `data-m-hero-wrap` (hero lines on
+  load), `data-m-up` (lines rising from masks), `data-m-plus`, `data-m-load` +
+  `data-m-value` / `data-m-count` (bars and counters), `data-m-parallax`,
+  `data-m-drift`, `data-m-speed`. Add the attribute; don't write per-section
+  GSAP unless the effect is genuinely new.
+- Scroll/reveal effects run on desktop with a fine pointer only and never under
+  `prefers-reduced-motion`. Content must be fully visible without them —
+  never hide text on touch devices waiting for an animation (it ruins LCP).
+- `PageTransition` intercepts internal link clicks and runs the ink/blue
+  curtain with the logo; the next page's hero waits for `html.pt-on` to clear.
+  Plugins other than ScrollTrigger (SplitText, DrawSVG…) are imported where
+  used, not registered in `src/lib/gsap.ts`, to keep the shared bundle small.
+
+## Responsive and accessibility
+
+- Grid columns use `minmax(0, 1fr)`, never bare `1fr` — sliders and long words
+  otherwise widen the track and the page scrolls sideways on phones.
+- Tap targets are at least 24×24 px; grow the hit area with padding rather
+  than changing the look.
+- One `h1` per page and no skipped heading levels (use `sr-only` headings
+  where a section has no visible title). Link text must make sense alone
+  (add `sr-only` context to "Learn more").
+- Check 360, 390, 768, 1024 and 1440 widths before calling a page done;
+  Lighthouse mobile targets: performance ≥ 95, everything else 100.
+
+## Forms
+
+- The home "Let's talk" form and the contact page form post the same payload
+  to `/api/contact`. The "What do you need?" choice is the shared
+  `NeedPicker` (real radios styled as pills, `tone="ink" | "paper"`); its
+  values are what the brief and email receive, so rename them in one place.
+- On failure the brief is never lost: offer the mailto hand-off.
 
 ## Content honesty
 
