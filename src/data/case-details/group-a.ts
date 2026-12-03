@@ -36,7 +36,7 @@ export const DETAILS: Record<string, CaseDetail> = {
     ],
   },
 
-  gympro: {
+  gymnexora: {
     approach: [
       {
         title: "Members and memberships",
@@ -106,7 +106,7 @@ export const DETAILS: Record<string, CaseDetail> = {
     ],
   },
 
-  veilguard: {
+  netdrill: {
     approach: [
       {
         title: "Request comes in",
@@ -141,7 +141,7 @@ export const DETAILS: Record<string, CaseDetail> = {
     ],
   },
 
-  mailproof: {
+  maildrill: {
     approach: [
       {
         title: "Address submitted",

@@ -27,7 +27,7 @@ const RANGE: RangeItem[] = [
     title: "Integrations & automation",
     body: "APIs, automations and data flows that make the tools you already use work as one system — without copy-paste between them.",
     tag: "APIs / Data flows / Automation",
-    proof: ["flowforge", "telegram-ops", "mailproof"],
+    proof: ["flowforge", "telegram-ops", "maildrill"],
     Icon: Workflow,
   },
   {
@@ -53,7 +53,7 @@ const RANGE: RangeItem[] = [
     title: "Architecture & support",
     body: "Technical direction, stack selection, releases and support planned around long-term ownership — including the first months after launch, as agreed.",
     tag: "Stack / Releases / Support",
-    proof: ["veilguard", "sentinel-monitor"],
+    proof: ["netdrill", "sentinel-monitor"],
     Icon: Compass,
   },
 ];

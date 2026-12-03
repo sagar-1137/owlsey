@@ -1,12 +1,14 @@
 import React from "react";
-import Image from "next/image";
+import type { ProjectVisual } from "@/data/projectCases";
+import { ProjectIllustration } from "@/components/common/ProjectIllustration";
 import { Mask } from "../ui";
 
-/* Real, shareable screens of software we built (no NDA work). They stand where
-   the reference shows team photos: the work is what we can honestly show. */
-const SHOTS = [
-  { src: "/images/projects/gympro.webp", alt: "GymPro — gym management SaaS built and run by Owlsey", speed: -0.4 },
-  { src: "/images/projects/cms.webp", alt: "Owlsey Console — multi-product sales back office", speed: 0.9 },
+/* Illustrations of the kinds of systems we build (the site shows no
+   product screenshots): commerce, an operations dashboard, monitoring. */
+const SHOTS: Array<{ visual: ProjectVisual; title: string; speed: number }> = [
+  { visual: "commerce", title: "Commerce back office", speed: 0.6 },
+  { visual: "dashboard", title: "Operations dashboard", speed: -0.4 },
+  { visual: "monitor", title: "Monitoring console", speed: 0.9 },
 ];
 
 export const AboutMission: React.FC = () => (
@@ -21,8 +23,8 @@ export const AboutMission: React.FC = () => (
     </div>
     <div className="s-collage">
       {SHOTS.map((shot, index) => (
-        <figure key={shot.src} className={`s-collage-item s-collage-item--${index + 1}`} data-m-speed={shot.speed}>
-          <Image src={shot.src} alt={shot.alt} width={1440} height={900} sizes="(min-width: 1024px) 40vw, 90vw" />
+        <figure key={shot.visual} className={`s-collage-item s-collage-item--ill s-collage-item--${index + 1}`} data-m-speed={shot.speed}>
+          <ProjectIllustration visual={shot.visual} title={shot.title} />
         </figure>
       ))}
     </div>

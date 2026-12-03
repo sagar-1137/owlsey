@@ -41,6 +41,6 @@ export const TESTIMONIALS: Testimonial[] = [
       "Members, biometric attendance, subscriptions and payments in one platform — day-to-day management became much easier for our staff. Responsive throughout, and they understand how an Indian business actually runs.",
     name: "Kunal Patel",
     role: "Founder & Managing Director · Surat",
-    project: "gympro",
+    project: "gymnexora",
   },
 ];

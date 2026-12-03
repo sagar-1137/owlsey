@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: ProjectCasePageProps): Promis
     };
   }
 
-  // "GymPro — Fitness SaaS | Owlsey": the label tells searchers what the
+  // "GymNexora — Fitness SaaS | Owlsey": the label tells searchers what the
   // project is, which the bare name alone never did.
   const title = `${project.title} — ${project.label} | Owlsey`;
   const description = metaDescription(project);

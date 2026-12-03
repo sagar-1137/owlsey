@@ -16,7 +16,7 @@ export const SECTORS: Sector[] = [
     Icon: Dumbbell,
     about: "Front-desk software for gyms and studios, from sign-up to renewal.",
     builds: ["Member management", "Renewal follow-ups", "Biometric attendance", "GST billing"],
-    evidence: "gympro",
+    evidence: "gymnexora",
   },
   {
     name: "HR & workforce",
@@ -30,7 +30,7 @@ export const SECTORS: Sector[] = [
     Icon: ShieldCheck,
     about: "Signals and APIs that help teams make safer access decisions.",
     builds: ["Network-risk detection", "Risk classification", "Decision APIs"],
-    evidence: "veilguard",
+    evidence: "netdrill",
   },
   {
     name: "Fintech & payments",

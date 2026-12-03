@@ -49,7 +49,7 @@ export const page: ServicePage = {
     },
     {
       q: "Which payment methods and gateways can you integrate?",
-      a: "We connect the payment provider you choose through its API, and design the flow around how you take money — for example cash, UPI and card with GST invoicing, as in GymPro, our own SaaS. Discovery confirms the provider and its requirements before any build work begins.",
+      a: "We connect the payment provider you choose through its API, and design the flow around how you take money — for example cash, UPI and card with GST invoicing, as in GymNexora, our own SaaS. Discovery confirms the provider and its requirements before any build work begins.",
     },
     {
       q: "How do you handle security for payment software?",

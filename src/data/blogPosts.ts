@@ -63,7 +63,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "The cheapest way to start is a first usable release that solves one painful workflow well, then grows in stages.",
     ],
     service: "custom-software-development",
-    projects: ["gympro", "owlsey-console"],
+    projects: ["gymnexora", "owlsey-console"],
     body: [
       { p: "It is the first question almost every brief asks, and it is a fair one. The honest answer is that the price of custom software depends on what it has to do — but that does not mean it has to stay vague. The things that move the number are well known, and once they are written down a team can give you a **fixed estimate** instead of an hourly meter." },
       { p: "This guide walks through what drives the cost, how to keep it under control, and how we arrive at a price at Owlsey. The examples come from projects built in India, but the same things set the price wherever your business is — and we work with clients anywhere." },
@@ -78,7 +78,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { h3: "2. How many workflows it covers" },
       { p: "A workflow is a job from start to finish: taking an order, approving leave, renewing a membership. Counting the workflows, not the pages, is the most reliable way to size a project." },
       { h3: "3. What it has to connect to" },
-      { p: "Payment gateways, accounting software, attendance devices, WhatsApp or email, an existing ERP. Each integration needs to be built, tested and kept working when the other side changes. In [GymPro](/projects/gympro), for example, the biometric attendance devices were a piece of work of their own." },
+      { p: "Payment gateways, accounting software, attendance devices, WhatsApp or email, an existing ERP. Each integration needs to be built, tested and kept working when the other side changes. In [GymNexora](/projects/gymnexora), for example, the biometric attendance devices were a piece of work of their own." },
       { h3: "4. The data you already have" },
       { p: "Moving years of spreadsheets or an old database into a new system means cleaning, mapping and checking records. It is often underestimated, and it is the part that decides whether people trust the new system on day one." },
       { h3: "5. Where it runs" },
@@ -141,7 +141,7 @@ export const BLOG_POSTS: BlogPost[] = [
       "There is a middle path: keep the tools that work and build only the missing piece or the connection between them.",
     ],
     service: "custom-software-development",
-    projects: ["hr-project-workspace", "gympro"],
+    projects: ["hr-project-workspace", "gymnexora"],
     body: [
       { p: "We build custom software for a living, so it may be surprising that our first question is often: does this need to be built at all? Plenty of businesses are well served by a good ready-made tool. The skill is knowing when that stops being true." },
 
@@ -166,7 +166,7 @@ export const BLOG_POSTS: BlogPost[] = [
 
       { h2: "A real example" },
       { p: "One team we worked with ran people — records, attendance, leave — in one product, and projects, sprints and tasks in another. Both tools were good. But nobody could see who was available and who owned what in one place. We built a single [HR and project workspace](/projects/hr-project-workspace) where managers see both from one login." },
-      { p: "Our own product [GymPro](/projects/gympro) came from the same pattern: gyms were juggling paper registers, Excel sheets and chat groups, and renewals slipped through the gaps." },
+      { p: "Our own product [GymNexora](/projects/gymnexora) came from the same pattern: gyms were juggling paper registers, Excel sheets and chat groups, and renewals slipped through the gaps." },
 
       { h2: "The middle path: extend, don't replace" },
       { p: "Replacing everything is rarely the right first step. Often the better move is to keep the tools that work and build only what is missing:" },
@@ -213,10 +213,10 @@ export const BLOG_POSTS: BlogPost[] = [
       "Integrations with devices and other services need monitoring, because the other side will change.",
     ],
     service: "saas-development",
-    projects: ["gympro", "owlsey-console"],
+    projects: ["gymnexora", "owlsey-console"],
     body: [
       { p: "Alongside client work we build and run SaaS products of our own. That changes how you think about launch. A client project can end with a handover; a SaaS product starts earning its keep only after launch, and it has to keep working every day for every customer." },
-      { p: "These are the things we plan for from the first sprint, learned from products like [GymPro](/projects/gympro) and from the SaaS back-office work behind them." },
+      { p: "These are the things we plan for from the first sprint, learned from products like [GymNexora](/projects/gymnexora) and from the SaaS back-office work behind them." },
 
       { h2: "1. Onboarding is a feature" },
       { p: "A new customer has to get from sign-up to real value without a call with you. That means sensible defaults, a way to import existing data, and an empty state that tells people what to do next. If onboarding needs a person, growth will need more people." },
@@ -225,10 +225,10 @@ export const BLOG_POSTS: BlogPost[] = [
       { p: "Billing is rarely a single payment button. There are trials that end, plans that change mid-month, renewals that fail and invoices that must carry the right tax details — GST in India. Once there is more than one product, it gets harder: in the [Owlsey Console](/projects/owlsey-console) project, each SaaS product collected its own demo requests and trials, and the same business showed up in several places. The console now keeps each business once, with every product it uses, and flags renewals before they are missed." },
 
       { h2: "3. Data built for many customers" },
-      { p: "Every record has to belong to the right customer, and no customer may ever see another's data. Many businesses also have branches or teams inside them: GymPro had to show owners each branch on its own and all branches together. Getting this model right early is far cheaper than changing it with live customers on it." },
+      { p: "Every record has to belong to the right customer, and no customer may ever see another's data. Many businesses also have branches or teams inside them: GymNexora had to show owners each branch on its own and all branches together. Getting this model right early is far cheaper than changing it with live customers on it." },
 
       { h2: "4. Integrations will break — plan for it" },
-      { p: "GymPro reads check-ins from eSSL and ZKTeco biometric devices. Devices go offline, firmware changes and networks drop. A SaaS product needs to queue what it cannot send, retry, and show clearly when something is out of sync, so the customer is not the first to notice." },
+      { p: "GymNexora reads check-ins from eSSL and ZKTeco biometric devices. Devices go offline, firmware changes and networks drop. A SaaS product needs to queue what it cannot send, retry, and show clearly when something is out of sync, so the customer is not the first to notice." },
 
       { h2: "5. Releases without downtime" },
       { p: "Customers use the product during your working hours and theirs. Ship small changes often, test them before they reach everyone, and keep a way to switch a new feature off without a new release." },
@@ -237,7 +237,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { p: "Errors should reach your team before a support ticket does. Logs, uptime checks and alerts are part of the product, not an extra. So is a simple way for customers to report a problem from inside the app." },
 
       { h2: "What to build first" },
-      { p: "A first release does not need every feature. It needs one complete loop for one kind of customer: sign up, set up, do the main job, pay. For GymPro that loop was members, renewals, check-ins and billing. Everything else can follow real use." },
+      { p: "A first release does not need every feature. It needs one complete loop for one kind of customer: sign up, set up, do the main job, pay. For GymNexora that loop was members, renewals, check-ins and billing. Everything else can follow real use." },
 
       { note: "Before you build, list what a customer must be able to do in their first week, and what you must be able to do to support them. If either list is missing, the scope is not finished yet.", title: "A simple test for your first release" },
 

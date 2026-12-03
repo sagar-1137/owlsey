@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import HomeContent from "@/components/page/HomeContent";
 
 export const metadata: Metadata = {
-  title: { absolute: "Custom Software Development Company in India | Owlsey" },
+  title: { absolute: "Owlsey | Custom Software Development Company in India" },
   description:
     "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
   alternates: { canonical: "https://owlsey.com" },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     "software consulting",
   ],
   openGraph: {
-    title: "Custom Software Development Company in India | Owlsey",
+    title: "Owlsey | Custom Software Development Company in India",
     description:
       "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
     url: "https://owlsey.com",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Custom Software Development Company in India | Owlsey",
+    title: "Owlsey | Custom Software Development Company in India",
     description:
       "Owlsey builds custom web apps, SaaS platforms, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.",
     images: ["https://owlsey.com/twitter-image"],

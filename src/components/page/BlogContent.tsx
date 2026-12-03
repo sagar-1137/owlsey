@@ -47,7 +47,8 @@ export default function BlogContent() {
 
       <section className="s-band s-band--paper b-list" aria-label="Articles" data-m-section>
         <PostCard post={featured} featured />
-        <div className="b-grid">
+        <p className="b-list-label">All articles</p>
+        <div className="b-rows">
           {rest.map((post) => (
             <PostCard key={post.slug} post={post} />
           ))}

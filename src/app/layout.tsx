@@ -35,7 +35,7 @@ const hostGrotesk = Host_Grotesk({
 
 const SITE_URL = "https://owlsey.com";
 const SITE_NAME = "Owlsey";
-const TITLE = "Custom Software Development Company in India | Owlsey";
+const TITLE = "Owlsey | Custom Software Development Company in India";
 const DESCRIPTION =
   "Owlsey builds custom web apps, mobile apps and internal tools for growing businesses. Free discovery, a fixed estimate, and code you own.";
 
@@ -102,6 +102,8 @@ const structuredData = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
+      // Spellings people type, so "owlsey" alone resolves to this site.
+      alternateName: ["Owlsey Software", "owlsey.com", "Owlsey Surat"],
       description: DESCRIPTION,
       publisher: { "@id": `${SITE_URL}/#organization` },
       inLanguage: "en-US",

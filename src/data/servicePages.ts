@@ -89,7 +89,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "Link your CRM, ERP, payments and other tools so data moves without copy-paste.",
       },
     ],
-    projects: ["jewellery-commerce-os", "gympro", "hr-project-workspace", "owlsey-console"],
+    projects: ["jewellery-commerce-os", "gymnexora", "hr-project-workspace", "owlsey-console"],
     faqs: [
       {
         q: "Do you only work with businesses in Surat or India?",
@@ -142,7 +142,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "We review the code and architecture, keep what works, and stabilise, extend or rebuild in stages.",
       },
     ],
-    projects: ["jewellery-commerce-os", "gympro", "owlsey-console"],
+    projects: ["jewellery-commerce-os", "gymnexora", "owlsey-console"],
     faqs: [
       {
         q: "Which framework do you build web apps with?",
@@ -197,7 +197,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         text: "Monitoring, fixes, updates and new features, with the first months of support included as agreed.",
       },
     ],
-    projects: ["gympro", "owlsey-console"],
+    projects: ["gymnexora", "owlsey-console"],
     faqs: [
       {
         q: "Can you start with a smaller first version?",
@@ -205,7 +205,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       },
       {
         q: "Have you built SaaS before?",
-        a: "Yes — including our own. GymPro, a gym management SaaS, is built and run by Owlsey in production, and Owlsey Console manages clients and subscriptions across products.",
+        a: "Yes — including our own. GymNexora, a gym management SaaS, is built and run by Owlsey in production, and Owlsey Console manages clients and subscriptions across products.",
       },
       {
         q: "What happens after launch?",

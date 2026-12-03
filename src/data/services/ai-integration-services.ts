@@ -3,7 +3,7 @@ import type { ServicePage } from "@/data/servicePages";
 /**
  * AI & data features. Honesty notes (CLAUDE.md → Content honesty):
  * - The only shipped case whose data mentions AI is the Operator Guide
- *   ("AI-assisted search"). Retention Panel and MailProof are data work
+ *   ("AI-assisted search"). Retention Panel and MailDrill are data work
  *   (segmentation, reports, data-quality checks), not AI — keep them framed so.
  * - No accuracy, cost or time-saved figures; no promises about provider
  *   data handling beyond choosing providers and settings carefully.
@@ -49,7 +49,7 @@ export const page: ServicePage = {
       href: "/services/saas-development",
     },
   ],
-  projects: ["gaming-operator-guide", "retention-panel", "mailproof"],
+  projects: ["gaming-operator-guide", "retention-panel", "maildrill"],
   faqs: [
     {
       q: "Which AI models do you use?",

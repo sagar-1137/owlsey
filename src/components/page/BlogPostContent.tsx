@@ -9,6 +9,7 @@ import { Arrow, Btn } from "@/components/site/ui";
 import { PostCard } from "@/components/site/blog/PostCard";
 import { RichText, plainText } from "@/components/site/blog/RichText";
 import { HomeTalk } from "@/components/site/home/HomeTalk";
+import { BlogToc } from "@/components/site/blog/BlogToc";
 
 const SITE = "https://owlsey.com";
 
@@ -111,16 +112,7 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
 
       <section className="s-band s-band--paper b-post" aria-label="Article">
         <aside className="b-side">
-          <nav className="b-toc" aria-label="On this page">
-            <p className="b-side-label">On this page</p>
-            <ol>
-              {toc.map((heading) => (
-                <li key={heading}>
-                  <a href={`#${slugify(heading)}`}>{heading}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
+          <BlogToc items={toc.map((heading) => ({ id: slugify(heading), label: heading }))} />
           {service ? (
             <Link href={`/services/${service.slug}`} className="b-side-service">
               <span className="b-side-label">Related service</span>
@@ -176,7 +168,7 @@ export default function BlogPostContent({ post }: { post: BlogPost }) {
         <h2 id="more-title" className="s-h3">
           Keep reading
         </h2>
-        <div className="b-grid">
+        <div className="b-rows">
           {more.map((item) => (
             <PostCard key={item.slug} post={item} headingLevel="h3" />
           ))}

@@ -56,6 +56,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "src/data/projectCases.ts",
     "src/app/projects/[slug]",
     "src/components/page/ProjectDetailContent.tsx",
+    "src/data/case-details",
   );
 
   // Real product screenshots go in as image entries so they can surface in
@@ -68,6 +69,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicesModified = lastCommit(
     "src/data/servicePages.ts",
+    "src/data/services",
     "src/app/services/[slug]",
     "src/components/page/ServiceDetailContent.tsx",
   );

@@ -41,7 +41,7 @@ export const page: ServicePage = {
       href: "/services/saas-development",
     },
   ],
-  projects: ["flowforge", "gympro", "barrierflow", "telegram-ops"],
+  projects: ["flowforge", "gymnexora", "barrierflow", "telegram-ops"],
   faqs: [
     {
       q: "Can you connect the tools we already use?",

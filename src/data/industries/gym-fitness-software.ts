@@ -2,18 +2,18 @@ import type { ServicePage } from "@/data/servicePages";
 
 /**
  * Industry landing page (/sectors/gym-fitness-software). Same shape as a
- * service page. Facts come only from the GymPro and BarrierFlow case data.
+ * service page. Facts come only from the GymNexora and BarrierFlow case data.
  */
 export const page: ServicePage = {
   slug: "gym-fitness-software",
   name: "Gyms & fitness",
   metaTitle: "Custom Gym Management Software Development | Owlsey",
   metaDescription:
-    "Gym management software by Owlsey: members, renewals, biometric check-ins and GST billing — our own GymPro, or custom software built around how your gym runs.",
+    "Gym management software by Owlsey: members, renewals, biometric check-ins and GST billing — our own GymNexora, or custom software built around how your gym runs.",
   kicker: "Software for gyms & fitness studios",
   heading: { before: "Gym software that keeps the front desk", accent: "moving" },
   intro:
-    "Members, renewals, biometric check-ins and GST billing in one workspace, instead of paper registers, spreadsheets and chat groups. We build and run GymPro, our own gym management product, and we build custom software for gyms and studios whose process needs something different.",
+    "Members, renewals, biometric check-ins and GST billing in one workspace, instead of paper registers, spreadsheets and chat groups. We build and run GymNexora, our own gym management product, and we build custom software for gyms and studios whose process needs something different.",
   statement: {
     label: "Why gyms lose renewals",
     text: "When members, attendance and payments live in a register, a spreadsheet and a WhatsApp group, renewals slip and branch numbers never match. Gym software earns its place by putting all of it in one record: the device logs the check-in, the expiry becomes a follow-up, the invoice is raised once, and the owner sees every branch from the same data the front desk works in.",
@@ -28,7 +28,7 @@ export const page: ServicePage = {
     {
       title: "Gym management workspace",
       text: "Member and membership records, renewal follow-ups and an owner dashboard with active members, today's check-ins, collections and upcoming expiries.",
-      href: "/projects/gympro",
+      href: "/projects/gymnexora",
     },
     {
       title: "Biometric attendance",
@@ -46,15 +46,15 @@ export const page: ServicePage = {
       href: "/services/custom-software-development",
     },
   ],
-  projects: ["gympro"],
+  projects: ["gymnexora"],
   faqs: [
     {
-      q: "Can we use GymPro or do we need custom software?",
-      a: "GymPro is our own gym management product, covering members, renewals, eSSL and ZKTeco biometric check-ins, GST billing and multi-branch reporting. If that matches how your gym runs, it may be enough. Custom software fits when your process differs — your own membership rules, workflows or systems to connect. During the free discovery we will tell you plainly which one suits you.",
+      q: "Can we use GymNexora or do we need custom software?",
+      a: "GymNexora (gymnexora.com) is our own gym management product, covering members and renewals, eSSL and ZKTeco fingerprint or QR check-ins, GST billing, WhatsApp reminders, enquiries and multi-branch reporting, with a 7-day free trial. If that matches how your gym runs, it may be enough. Custom software fits when your process differs — your own membership rules, workflows or systems to connect. During the free discovery we will tell you plainly which one suits you.",
     },
     {
       q: "Can it work with the attendance devices we already have?",
-      a: "GymPro integrates eSSL and ZKTeco biometric devices, so check-ins land in the member record without changing hardware. For other devices, we check during discovery what each one allows and tell you if a connection is not possible.",
+      a: "GymNexora works with eSSL and ZKTeco fingerprint devices and QR check-in from the member's phone, so check-ins land in the member record without changing hardware. For other devices, we check during discovery what each one allows and tell you if a connection is not possible.",
     },
     {
       q: "Do you only build gym software for businesses in India?",
