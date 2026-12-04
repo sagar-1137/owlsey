@@ -2,7 +2,27 @@ const MAX_LENGTH = { name: 120, email: 254, company: 160, direction: 80, budget:
 
 const clean = (value, limit) => typeof value === "string" ? value.trim().slice(0, limit) : "";
 
-export async function submissionSecurity(request, env) {
+/* Cloudflare Turnstile: when TURNSTILE_SECRET_KEY is set, a brief needs a valid token
+   (the form sends one; the visitor rarely sees a challenge). Without the secret the check is
+   skipped and the console records botCheck NOT_CONFIGURED. */
+async function verifyTurnstile(token, request, env) {
+  if (!env.TURNSTILE_SECRET_KEY) return "NOT_CONFIGURED";
+  if (typeof token !== "string" || !token || token.length > 2048) return "FAILED";
+  const form = new FormData();
+  form.append("secret", env.TURNSTILE_SECRET_KEY);
+  form.append("response", token);
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) form.append("remoteip", ip);
+  try {
+    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const result = await response.json();
+    return result.success === true ? "VERIFIED" : "FAILED";
+  } catch {
+    return "FAILED";
+  }
+}
+
+export async function submissionSecurity(request, env, botCheck = "NOT_CONFIGURED") {
   const ip = request.cf ? request.headers.get("cf-connecting-ip") : null;
   let ipHash;
   if (ip) {
@@ -24,7 +44,7 @@ export async function submissionSecurity(request, env) {
     referrer,
     country: typeof country === "string" && /^[A-Z]{2}$/.test(country) ? country : undefined,
     ipHash,
-    botCheck: "NOT_CONFIGURED",
+    botCheck,
   };
 }
 
@@ -48,6 +68,11 @@ export async function onRequestPost({ request, env }) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
   if (body.website) return Response.json({ ok: true });
+
+  const botCheck = await verifyTurnstile(body.turnstileToken, request, env);
+  if (botCheck === "FAILED") {
+    return Response.json({ error: "Could not verify the form. Please try again." }, { status: 403 });
+  }
 
   const brief = Object.fromEntries(Object.entries(MAX_LENGTH).map(([field, limit]) => [field, clean(body[field], limit)]));
   if (!brief.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(brief.email) || !brief.direction || !brief.context) {
@@ -73,7 +98,7 @@ export async function onRequestPost({ request, env }) {
         message: brief.context,
         intent: "CONTACT",
         source: "owlsey.com/contact",
-        security: await submissionSecurity(request, env),
+        security: await submissionSecurity(request, env, botCheck),
         meta: { direction: brief.direction, budget: brief.budget, timeline: brief.timeline, sourceLeadId, ...attribution },
       }),
     });

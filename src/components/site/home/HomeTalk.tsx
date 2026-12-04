@@ -3,6 +3,7 @@
 import React, { useRef, useState } from "react";
 import { Arrow, Mask } from "../ui";
 import { NeedPicker } from "../NeedPicker";
+import { TurnstileSlot, useTurnstile } from "../Turnstile";
 
 /** Same Pages Function and payload as the /contact page form. */
 const FORM_ENDPOINT = "/api/contact";
@@ -23,6 +24,9 @@ export const HomeTalk: React.FC<{ intro?: string }> = ({
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
   const [brief, setBrief] = useState<Brief | null>(null);
   const submissionIdRef = useRef<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const turnstile = useTurnstile(formRef, slotRef);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -48,14 +52,17 @@ export const HomeTalk: React.FC<{ intro?: string }> = ({
           .map((key) => [key, params.get(key)?.slice(0, 100) ?? ""])
           .filter(([, value]) => value),
       );
+      const turnstileToken = await turnstile.token();
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...next, budget: "", timeline: "", submissionId: submissionIdRef.current, attribution }),
+        body: JSON.stringify({ ...next, budget: "", timeline: "", submissionId: submissionIdRef.current, attribution, turnstileToken }),
       });
+      if (!response.ok) turnstile.reset();
       setStatus(response.ok ? "sent" : "failed");
     } catch {
       // The brief must not be lost: offer the email hand-off below.
+      turnstile.reset();
       setStatus("failed");
     }
   };
@@ -83,7 +90,7 @@ export const HomeTalk: React.FC<{ intro?: string }> = ({
             Thank you{brief?.name ? `, ${brief.name}` : ""} — your brief is in. We will reply within three business days.
           </div>
         ) : (
-          <form className="s-form" onSubmit={onSubmit}>
+          <form ref={formRef} className="s-form" onSubmit={onSubmit}>
             <NeedPicker tone="ink" />
             <input className="s-field" name="name" placeholder="Name" autoComplete="name" required maxLength={120} aria-label="Name" />
             <input className="s-field" name="email" type="email" placeholder="Email" autoComplete="email" required maxLength={254} aria-label="Email" />
@@ -95,6 +102,8 @@ export const HomeTalk: React.FC<{ intro?: string }> = ({
                 <input name="website" tabIndex={-1} autoComplete="off" />
               </label>
             </div>
+
+            <TurnstileSlot ref={slotRef} />
 
             {status === "failed" && brief ? (
               <div className="s-form-status" role="alert">

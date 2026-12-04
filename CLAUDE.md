@@ -46,7 +46,7 @@ brand blue), Host Grotesk type, dashed hairlines, one electric-blue accent.
 - Amber is too muddy as a page colour; keep it for small accents.
 - The accent runs through the whole page, not just the hero: dark bands get
   a corner glow (`s-glow-tl | s-glow-tr | s-glow-bl` on an ink band; glows
-  fade inside their band, never cut by the next one), "+" markers, slider
+  fade inside their band, never cut by the next one), triangle markers (`.s-plus`, drawn as the logo's corner triangle; the FAQ toggle keeps a real +), slider
   dots, number bars and link underlines follow the page colour.
 - The compact header is tinted glass of the hero (`html.s-ohero`) while it
   still sits over a dark hero, and the accent bar after that.
@@ -71,6 +71,12 @@ brand blue), Host Grotesk type, dashed hairlines, one electric-blue accent.
   source and re-run; don't hand-edit the SVG paths.
 - Letters use `currentColor`; the triangles keep their fixed spectrum colours;
   the eye and full stop use `var(--logo-eye, #103cfd)`.
+- Logo motion: `scripts/logo-motion.mjs` builds `public/logos/*-animated.svg`
+  (wordmark + square mark) from the generated paths — re-run it after a logo
+  change. On the site the motion is CSS only (`site.css` → Logo motion): eye
+  sweep + triangle pop + full-stop drop in the page-transition curtain, a wink
+  on header-logo hover, a slow blink on the footer logo. Never under reduced
+  motion; never hide the header logo waiting for an animation.
 - The share image (`src/app/opengraph-image.tsx`, re-exported for Twitter)
   embeds the white-eye variant as a data URI — regenerate it if the logo changes.
 
@@ -171,3 +177,12 @@ brand blue), Host Grotesk type, dashed hairlines, one electric-blue accent.
 - Analytics is cookie-less Cloudflare Web Analytics, enabled only when
   `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` is set. Keep the Cookies/Privacy copy in sync
   with what actually runs.
+
+## Secrets and git
+
+- Only `.env.example` (an empty template) is tracked. `.env.production`, `.env.local` and
+  `.dev.vars` stay on the machine that builds and deploys; server-side values
+  (`OWLSEY_CONSOLE_PRODUCT_KEY`, `TURNSTILE_SECRET_KEY`) are Cloudflare Pages secrets.
+- `.githooks/pre-commit` runs `scripts/check-secrets.mjs` and stops a commit that adds an
+  env/key file or a secret-looking value (`npm install` enables it via `prepare`;
+  `npm run check:secrets` checks what is staged). Never bypass it with `--no-verify`.

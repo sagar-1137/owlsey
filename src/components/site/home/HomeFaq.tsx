@@ -40,7 +40,7 @@ export const HomeFaq: React.FC<{
       {schema ? <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaFor(faqs)) }} /> : null}
       <hr className="s-rule" />
       <div className="s-faq-head">
-        <Subtitle />
+        <Subtitle>Questions</Subtitle>
       </div>
       <div className="s-faq-body">
         <Mask>

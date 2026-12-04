@@ -64,7 +64,7 @@
   padding: 4px 10px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--s-blue) 10%, transparent);
-  color: var(--s-blue);
+  color: color-mix(in srgb, var(--s-blue) 82%, var(--s-ink));
   font-size: 11px;
   line-height: 15px;
   font-weight: 500;
@@ -399,15 +399,25 @@
   color: var(--s-text);
 }
 
-.b-article a {
+/* Inline links in the prose only: a quiet hairline that gets stronger on
+   hover, so the text stays the focus. Cards and buttons are links too but
+   carry their own styling. */
+.b-article :is(p, li, blockquote) > a:not(.s-btn),
+.b-article :is(p, li, blockquote) > :is(strong, em) > a {
   text-decoration: underline;
-  text-decoration-color: var(--s-spark);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--s-blue) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
 }
 
-.b-article a:hover {
+.b-article :is(p, li, blockquote) > a:not(.s-btn):hover {
   color: var(--s-blue);
+  text-decoration-color: var(--s-blue);
+}
+
+.b-article .b-cases li > a:not(.s-btn) {
+  text-decoration: none;
 }
 
 .b-article > ul,
@@ -476,7 +486,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--s-blue);
+  color: color-mix(in srgb, var(--s-blue) 82%, var(--s-ink));
 }
 
 .b-summary ul {

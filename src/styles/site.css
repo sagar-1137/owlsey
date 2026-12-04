@@ -305,6 +305,34 @@ body:has(.site)::after {
   transform: translateX(-50%);
 }
 
+/* Owlsey markers: the logo's corner triangle (the mark on w, l and y)
+   instead of a "+". Drawn by ::before; ::after stays for the FAQ toggle,
+   which keeps its real plus/minus because it means open/close. */
+.s-plus:not(.s-faq-icon)::before {
+  inset: 16%;
+  height: auto;
+  transform: none;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.s-plus:not(.s-faq-icon)::after {
+  display: none;
+}
+/* Section index tab: triangle, then the section's number on the page. */
+.site {
+  counter-reset: s-sec;
+}
+.s-subtitle {
+  counter-increment: s-sec;
+}
+.s-pluses {
+  align-items: center;
+}
+.s-pluses::after {
+  content: counter(s-sec, decimal-leading-zero);
+  font-variant-numeric: tabular-nums;
+  opacity: 0.55;
+}
+
 .s-pluses {
   display: inline-flex;
   gap: 8px;
@@ -560,30 +588,38 @@ body:has(.site)::after {
   gap: 2rem;
   margin-inline: var(--s-pad);
   padding: 30px 0;
-  border-bottom: 1px dashed rgba(255, 255, 255, 0.4);
+  border-bottom: 1px dashed color-mix(in srgb, currentColor 40%, transparent);
   transition: all 0.3s ease-out;
 }
 
-/* Corner angle marks at both ends of the dashed rule. */
+/* The rule's two ends borrow the logo's own marks, in the page's logo
+   colour: a corner triangle (like the ones on w, l and y) at the start and
+   the owl-eye full stop at the end. */
 .s-header-wrap::before,
 .s-header-wrap::after {
   content: "";
   position: absolute;
-  bottom: -14px;
-  width: 14px;
-  height: 14px;
-  border-top: 1px solid currentColor;
-  transition: all 0.4s var(--s-ease);
+  background: var(--s-spark, currentColor);
+  transition: opacity 0.4s var(--s-ease);
 }
 
 .s-header-wrap::before {
   left: 0;
-  border-left: 1px solid currentColor;
+  bottom: -11px;
+  width: 11px;
+  height: 11px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
 }
 
 .s-header-wrap::after {
   right: 0;
-  border-right: 1px solid currentColor;
+  bottom: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  /* The pupil: a small hole up and to the right, as in the logo's full stop. */
+  -webkit-mask: radial-gradient(circle at 66% 34%, transparent 1.3px, #000 1.6px);
+  mask: radial-gradient(circle at 66% 34%, transparent 1.3px, #000 1.6px);
 }
 
 .s-header.is-small,
@@ -2831,7 +2867,7 @@ main:has(> :last-child:not([data-dark])) + .s-footer .s-footer-sup {
   max-width: 220px;
   font-size: 14px;
   line-height: 21px;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 @media (max-width: 1023px) {
@@ -4705,5 +4741,84 @@ a.s-hpanel-row:focus-visible .s-hpanel-row-name {
   .pt-mark,
   .pt-track {
     width: 140px;
+  }
+}
+
+/* Turnstile (spam check on the brief forms): takes no room unless a visible check is needed. */
+.s-turnstile:empty {
+  display: none;
+}
+.s-turnstile {
+  margin-top: 4px;
+}
+
+/* ---------- Logo motion ----------
+   Animates the generated <OwlseyLogo> without touching its paths:
+   child 1 = letters, 2 = eye quarter in the "o", 3–7 = logo-colour
+   triangles, 8 = full stop. Same motion as public/logos/*-animated.svg
+   (scripts/logo-motion.mjs). Never under reduced motion. */
+@keyframes s-logo-pop {
+  from { opacity: 0; transform: scale(0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes s-logo-sweep {
+  from { opacity: 0; transform: rotate(-90deg) scale(0.4); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes s-logo-drop {
+  from { opacity: 0; transform: translateY(-60px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes s-logo-blink {
+  0%, 94%, 100% { transform: none; }
+  97% { transform: scaleY(0.12); }
+}
+@keyframes s-logo-wink {
+  0%, 100% { transform: none; }
+  50% { transform: scaleY(0.12); }
+}
+
+.s-logo svg > path:nth-child(n + 2),
+.s-footer-logo > path:nth-child(n + 2),
+.pt-mark svg > path:nth-child(n + 2) {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.s-logo svg > path:nth-child(2),
+.s-footer-logo > path:nth-child(2),
+.pt-mark svg > path:nth-child(2) {
+  transform-origin: 0% 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Page transition: the eye sweeps in, the triangles pop and the full
+     stop drops while the curtain is up (restarts on every transition). */
+  .pt[data-active] .pt-mark svg > path:nth-child(2) {
+    animation: s-logo-sweep 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.45s both;
+  }
+  .pt[data-active] .pt-mark svg > path:nth-child(n + 3):nth-child(-n + 7) {
+    animation: s-logo-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .pt[data-active] .pt-mark svg > path:nth-child(3) { animation-delay: 0.6s; }
+  .pt[data-active] .pt-mark svg > path:nth-child(4) { animation-delay: 0.68s; }
+  .pt[data-active] .pt-mark svg > path:nth-child(5) { animation-delay: 0.76s; }
+  .pt[data-active] .pt-mark svg > path:nth-child(6) { animation-delay: 0.84s; }
+  .pt[data-active] .pt-mark svg > path:nth-child(7) { animation-delay: 0.92s; }
+  .pt[data-active] .pt-mark svg > path:nth-child(8) {
+    animation: s-logo-drop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.95s both;
+  }
+
+  /* Header: the owl winks when the logo is hovered or focused. */
+  .s-logo:hover svg > path:nth-child(2),
+  .s-logo:hover svg > path:nth-child(8),
+  .s-logo:focus-visible svg > path:nth-child(2),
+  .s-logo:focus-visible svg > path:nth-child(8) {
+    animation: s-logo-wink 0.35s ease-in-out;
+  }
+
+  /* Footer: a slow blink every few seconds. */
+  .s-footer-logo > path:nth-child(2),
+  .s-footer-logo > path:nth-child(8) {
+    animation: s-logo-blink 7s ease-in-out 2s infinite;
   }
 }

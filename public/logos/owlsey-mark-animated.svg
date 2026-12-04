@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 38 148 148" width="512" height="512" role="img" aria-label="Owlsey"><title>Owlsey</title><style>
+  .ring,.q{transform-box:fill-box}
+  .ring{transform-origin:50% 50%;animation:ring .7s cubic-bezier(.34,1.56,.64,1) both}
+  .q{transform-origin:0% 100%;animation:sweep .7s cubic-bezier(.2,.8,.2,1) .45s both, blink 6s 2s ease-in-out infinite}
+  @keyframes ring{from{opacity:0;transform:scale(.55) rotate(-60deg)}to{opacity:1;transform:none}}
+  @keyframes sweep{from{opacity:0;transform:rotate(-90deg) scale(.4)}to{opacity:1;transform:none}}
+  @keyframes blink{0%,93%,100%{transform:none}96.5%{transform:scaleY(.12)}}
+  @media (prefers-reduced-motion:reduce){.ring,.q{animation:none}}
+</style><rect x="-22" y="38" width="148" height="148" rx="30" fill="#0f1112"/><path class="ring" fill="#ffffff" d="M0,110c0,-27.71187 21.67724,-50.36074 49,-51.91491l0,23.0682c-14.60667,1.50119 -26,13.84342 -26,28.84671c0,16.01626 12.98374,29 29,29c16.01626,0 29,-12.98374 29,-29c0,-15.00329 -11.39333,-27.34552 -26,-28.84671v-23.0682c27.32276,1.55417 49,24.20304 49,51.91491c0,28.71881 -23.28119,52 -52,52c-28.71881,0 -52,-23.28119 -52,-52z"/><path class="q" fill="#103cfd" fill-rule="evenodd" d="M52,88c12.15026,0 22,9.84974 22,22h-22z"/></svg>

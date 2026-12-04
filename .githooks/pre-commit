@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stop secrets before they reach git (see scripts/check-secrets.mjs).
+exec node scripts/check-secrets.mjs

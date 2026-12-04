@@ -50,19 +50,22 @@ export const Mask: React.FC<{ children: React.ReactNode; className?: string; kin
   </div>
 );
 
-/** "++   LABEL   +" subtitle row. */
-export const Subtitle: React.FC<{ children?: React.ReactNode; right?: boolean; className?: string; as?: "p" | "h2" }> = ({
+/** Section index tab: the logo's corner triangle, the section's number on
+    the page (a CSS counter, so it never goes stale) and its label. `right`
+    is kept for existing callers but no longer draws anything. */
+export const Subtitle: React.FC<{ children: React.ReactNode; right?: boolean; className?: string; as?: "p" | "h2" }> = ({
   children,
-  right = false,
   className = "",
   as: Tag = "p",
 }) => (
   <Tag className={`s-subtitle s-label ${className}`}>
     <span className="s-pluses" aria-hidden="true">
       <span className="s-plus" data-m-plus />
-      <span className="s-plus" data-m-plus />
     </span>
-    {children ? <span className="s-mask"><span data-m-up="text" style={{ display: "block" }}>{children}</span></span> : null}
-    {right ? <span className="s-plus s-plus--right" data-m-plus aria-hidden="true" /> : null}
+    <span className="s-mask">
+      <span data-m-up="text" style={{ display: "block" }}>
+        {children}
+      </span>
+    </span>
   </Tag>
 );

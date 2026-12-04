@@ -4,6 +4,7 @@ import React, { useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { Arrow } from "../ui";
 import { NeedPicker } from "../NeedPicker";
+import { TurnstileSlot, useTurnstile } from "../Turnstile";
 
 
 /* Optional qualifiers. "Not sure" is a first-class answer so nobody is blocked. */
@@ -52,6 +53,9 @@ export const ContactForm: React.FC = () => {
   const [brief, setBrief] = useState<Brief | null>(null);
   const [copied, setCopied] = useState(false);
   const submissionIdRef = useRef<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+  const slotRef = useRef<HTMLDivElement>(null);
+  const turnstile = useTurnstile(formRef, slotRef);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -77,11 +81,13 @@ export const ContactForm: React.FC = () => {
           .map((key) => [key, params.get(key)?.slice(0, 100) ?? ""])
           .filter(([, value]) => value),
       );
+      const turnstileToken = await turnstile.token();
       const response = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...next, submissionId: submissionIdRef.current, attribution }),
+        body: JSON.stringify({ ...next, submissionId: submissionIdRef.current, attribution, turnstileToken }),
       });
+      turnstile.reset();
       if (response.ok) {
         setStatus("sent");
         return;
@@ -140,11 +146,11 @@ export const ContactForm: React.FC = () => {
   }
 
   return (
-    <form className="c-form" onSubmit={onSubmit} aria-label="Project brief">
+    <form ref={formRef} className="c-form" onSubmit={onSubmit} aria-label="Project brief">
       <NeedPicker tone="paper" />
-      <input className="c-field" name="name" placeholder="Name *" autoComplete="name" required maxLength={80} aria-label="Name" />
-      <input className="c-field" name="email" type="email" placeholder="Work email *" autoComplete="email" required maxLength={160} aria-label="Work email" />
-      <input className="c-field" name="company" placeholder="Company (optional)" autoComplete="organization" maxLength={120} aria-label="Company" />
+      <input className="c-field" name="name" placeholder="Name *" autoComplete="name" required maxLength={120} aria-label="Name" />
+      <input className="c-field" name="email" type="email" placeholder="Work email *" autoComplete="email" required maxLength={254} aria-label="Work email" />
+      <input className="c-field" name="company" placeholder="Company (optional)" autoComplete="organization" maxLength={160} aria-label="Company" />
       <Chips legend="Budget" options={BUDGETS} value={budget} onChange={setBudget} />
       <Chips legend="Timeline" options={TIMELINES} value={timeline} onChange={setTimeline} />
       <div className="c-field-wrap">
@@ -154,13 +160,13 @@ export const ContactForm: React.FC = () => {
           placeholder="What should the software improve, replace or make possible? *"
           required
           minLength={20}
-          maxLength={500}
+          maxLength={2000}
           aria-label="Project context"
           aria-describedby="context-count"
           onChange={(event) => setContextLength(event.target.value.length)}
         />
         <span id="context-count" className="c-field-count">
-          {contextLength} / 500
+          {contextLength} / 2000
         </span>
       </div>
       <div className="s-hp" aria-hidden="true">
@@ -169,6 +175,7 @@ export const ContactForm: React.FC = () => {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
       </div>
+      <TurnstileSlot ref={slotRef} />
       <div className="c-form-foot">
         <p className="c-form-note">NDA on request · Code &amp; IP are yours · Free discovery</p>
         <button type="submit" className="s-btn s-btn--blue" disabled={status === "sending"}>

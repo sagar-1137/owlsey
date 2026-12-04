@@ -11,7 +11,7 @@ const PRIVACY_CLAUSES = [
   },
   {
     title: "Enquiry source and security",
-    body: "When you send a contact form, we record the submission time, request identifier, source page, campaign details, referring page without its query parameters, browser information and approximate country. We use a keyed hash of the network address to help identify repeated abuse; we do not store the raw IP address in the enquiry. Browser and referring-page information may be inaccurate. Security details are restricted to authorised administrators and retained with the enquiry only while needed for response and abuse investigation.",
+    body: "When you send a contact form, we record the submission time, request identifier, source page, campaign details, referring page without its query parameters, browser information and approximate country. We use a keyed hash of the network address to help identify repeated abuse; we do not store the raw IP address in the enquiry. Browser and referring-page information may be inaccurate. Security details are restricted to authorised administrators and retained with the enquiry only while needed for response and abuse investigation. To keep automated spam out, the form uses Cloudflare Turnstile, which checks the browser without setting tracking cookies. After you send a brief, we email you a short confirmation through our email provider, Resend.",
   },
   {
     title: "How we use it",

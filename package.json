@@ -10,7 +10,9 @@
     "pages:build": "npx @cloudflare/next-on-pages",
     "pages:deploy": "npm run build && npx wrangler pages deploy out --project-name=owlsey --branch=main",
     "pages:preview": "npm run build && npx wrangler pages deploy out --project-name=owlsey --branch=preview",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

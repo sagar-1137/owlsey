@@ -23,7 +23,7 @@ export const HomeWork: React.FC = () => {
     <section id="work" className="s-band s-band--ink s-section" aria-labelledby="work-title" data-m-section data-dark>
       <div className="s-work">
         <div className="s-work-left">
-          <Subtitle right />
+          <Subtitle>Selected work</Subtitle>
           <div className="s-work-copy">
             <Mask>
               <h2 id="work-title" className="s-h4">

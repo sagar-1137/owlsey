@@ -54,13 +54,20 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files: real values never go to git. Only .env.example (empty template) is tracked;
+# .env.production, .env.local and .dev.vars stay on the machine that builds and deploys.
 .env*
-.dev.vars*
 !.env.example
-!.env.production
-!.env.sample
+.dev.vars*
 *.local
+
+# keys and credentials
+*.key
+*.p12
+*.pfx
+*.jks
+credentials*.json
+service-account*.json
 
 # vercel
 /.vercel/
